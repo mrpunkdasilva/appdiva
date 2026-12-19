@@ -6,14 +6,14 @@ import {
 import { Lato_400Regular, Lato_700Bold } from '@expo-google-fonts/lato';
 import { SplineSansMono_500Medium } from '@expo-google-fonts/spline-sans-mono';
 import { useFonts } from 'expo-font';
-import { DarkTheme, DefaultTheme, ThemeProvider } from 'expo-router';
+import { DarkTheme, DefaultTheme, Stack, ThemeProvider } from 'expo-router';
 import * as SplashScreen from 'expo-splash-screen';
 import { useEffect } from 'react';
 import { useColorScheme } from 'react-native';
 
 import { AnimatedSplashOverlay } from '@/components/animated-icon';
-import AppTabs from '@/components/app-tabs';
 import { Colors } from '@/constants/theme';
+import { OnboardingProvider } from '@/context/OnboardingContext';
 
 SplashScreen.preventAutoHideAsync();
 
@@ -65,9 +65,11 @@ export default function RootLayout() {
   }
 
   return (
-    <ThemeProvider value={colorScheme === 'dark' ? DivaDarkTheme : DivaLightTheme}>
-      <AnimatedSplashOverlay />
-      <AppTabs />
-    </ThemeProvider>
+    <OnboardingProvider>
+      <ThemeProvider value={colorScheme === 'dark' ? DivaDarkTheme : DivaLightTheme}>
+        <AnimatedSplashOverlay />
+        <Stack screenOptions={{ headerShown: false, animation: 'fade' }} />
+      </ThemeProvider>
+    </OnboardingProvider>
   );
 }
