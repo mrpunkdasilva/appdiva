@@ -1,0 +1,141 @@
+@import "tailwindcss";
+
+@theme {
+  /* Colors */
+  --color-accent: #C86D58;
+  --color-light-primary: #1F0010;
+  --color-light-on-primary: #FFFFFF;
+  --color-light-primary-container: #3D1128;
+  --color-light-on-primary-container: #F8B3CF;
+  --color-light-secondary: #725762;
+  --color-light-on-secondary: #FFFFFF;
+  --color-light-secondary-container: #FED9E6;
+  --color-light-on-secondary-container: #4F2037;
+  --color-light-tertiary: #2A4F28;
+  --color-light-on-tertiary: #FFFFFF;
+  --color-light-tertiary-container: #C2EEB9;
+  --color-light-on-tertiary-container: #133814;
+  --color-light-error: #BA1A1A;
+  --color-light-on-error: #FFFFFF;
+  --color-light-error-container: #FFDAD6;
+  --color-light-on-error-container: #93000A;
+  --color-light-background: #FFF8F8;
+  --color-light-on-background: #1F1A1C;
+  --color-light-surface: #FFF8F8;
+  --color-light-surface-dim: #E2D7D9;
+  --color-light-surface-bright: #FFF8F8;
+  --color-light-surface-container-lowest: #FFFFFF;
+  --color-light-surface-container-low: #FCF1F3;
+  --color-light-surface-container: #F7EBED;
+  --color-light-surface-container-high: #F1E5E8;
+  --color-light-surface-container-highest: #EBE0E2;
+  --color-light-on-surface: #1F1A1C;
+  --color-light-surface-variant: #F1DEE3;
+  --color-light-on-surface-variant: #504348;
+  --color-light-outline: #827378;
+  --color-light-outline-variant: #D4C2C7;
+  --color-light-inverse-surface: #352F31;
+  --color-light-inverse-on-surface: #F9EEF0;
+  --color-light-inverse-primary: #F8B3CF;
+
+  /* Typography */
+  --font-display: "Cormorant Garamond", serif;
+  --font-headline: "Cormorant Garamond", serif;
+  --font-title: "Lato", sans-serif;
+  --font-body: "Lato", sans-serif;
+  --font-label: "Lato", sans-serif;
+  --font-mono: "Spline Sans Mono", monospace;
+
+  --text-display-lg: 3.5rem;
+  --text-display-lg--line-height: 4rem;
+  --text-display-lg--letter-spacing: -0.5px;
+  --text-display-lg--font-weight: 600;
+
+  --text-display-lg-mobile: 2rem;
+  --text-display-lg-mobile--line-height: 2.375rem;
+  --text-display-lg-mobile--letter-spacing: -0.25px;
+  --text-display-lg-mobile--font-weight: 600;
+
+  --text-headline-lg: 2.5rem;
+  --text-headline-lg--line-height: 3rem;
+  --text-headline-lg--letter-spacing: -0.25px;
+  --text-headline-lg--font-weight: 600;
+
+  --text-headline-lg-mobile: 1.75rem;
+  --text-headline-lg-mobile--line-height: 2.125rem;
+  --text-headline-lg-mobile--font-weight: 600;
+
+  --text-headline-md: 1.75rem;
+  --text-headline-md--line-height: 2.125rem;
+  --text-headline-md--font-weight: 600;
+
+  --text-title-lg: 1.25rem;
+  --text-title-lg--line-height: 1.75rem;
+  --text-title-lg--font-weight: 700;
+
+  --text-title-md: 1rem;
+  --text-title-md--line-height: 1.5rem;
+  --text-title-md--letter-spacing: 0.1px;
+  --text-title-md--font-weight: 700;
+
+  --text-body-lg: 1.125rem;
+  --text-body-lg--line-height: 1.75rem;
+  --text-body-lg--font-weight: 400;
+
+  --text-body-md: 0.9375rem;
+  --text-body-md--line-height: 1.375rem;
+  --text-body-md--letter-spacing: 0.15px;
+  --text-body-md--font-weight: 400;
+
+  --text-label-lg: 0.875rem;
+  --text-label-lg--line-height: 1.25rem;
+  --text-label-lg--letter-spacing: 0.25px;
+  --text-label-lg--font-weight: 700;
+
+  --text-label-sm: 0.75rem;
+  --text-label-sm--line-height: 1rem;
+  --text-label-sm--letter-spacing: 0.4px;
+  --text-label-sm--font-weight: 700;
+
+  --text-mono-md: 0.8125rem;
+  --text-mono-md--line-height: 1.125rem;
+  --text-mono-md--font-weight: 500;
+
+  /* Spacing */
+  --spacing-gutter-xs: 4px;
+  --spacing-gutter-sm: 8px;
+  --spacing-gutter-md: 16px;
+  --spacing-gutter-lg: 24px;
+  --spacing-gutter-xl: 32px;
+  --spacing-section: 64px;
+  --spacing-page-margin: 24px;
+
+  /* Radius */
+  --radius-sm: 6px;
+  --radius: 12px;
+  --radius-md: 16px;
+  --radius-lg: 20px;
+  --radius-xl: 28px;
+  --radius-full: 9999px;
+
+  /* Motion */
+  --transition-duration-state-change: 120ms;
+  --transition-duration-surface-enter: 260ms;
+  --transition-duration-surface-exit: 160ms;
+}
+
+.material-symbols-outlined {
+  display: inline-block;
+  width: 1em;
+  height: 1em;
+  line-height: 1 !important;
+  box-sizing: content-box;
+  overflow: hidden;
+  white-space: nowrap;
+  direction: ltr;
+  vertical-align: middle;
+}
+
+[hidden] {
+  display: none !important;
+}

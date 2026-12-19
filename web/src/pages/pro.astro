@@ -1,0 +1,531 @@
+---
+import BaseLayout from '../layouts/BaseLayout.astro';
+---
+
+<BaseLayout title="Diva Pro — Lista de Espera (Pré-lançamento)">
+  <!-- Top Navigation -->
+  <header class="w-full border-b border-light-outline-variant bg-light-surface">
+    <div class="max-w-[1200px] mx-auto px-gutter-md md:px-page-margin py-gutter-md flex items-center justify-between gap-gutter-md">
+      <a href="/" class="flex items-center gap-gutter-sm">
+        <span class="font-headline text-headline-md text-light-primary tracking-tight">diva</span>
+        <span class="font-label text-label-sm px-gutter-sm py-1 rounded-full bg-light-secondary-container text-light-on-secondary-container">Pro</span>
+      </a>
+
+      <nav class="hidden md:flex items-center gap-gutter-xl" aria-label="Navegação principal">
+        <a href="#como-funciona" class="font-label text-label-lg text-light-on-surface-variant hover:text-light-primary transition-colors duration-state-change">
+          Como funciona
+        </a>
+        <a href="#recursos" class="font-label text-label-lg text-light-on-surface-variant hover:text-light-primary transition-colors duration-state-change">
+          Vantagens
+        </a>
+        <a href="#planos" class="font-label text-label-lg text-light-on-surface-variant hover:text-light-primary transition-colors duration-state-change">
+          Condição de lançamento
+        </a>
+      </nav>
+
+      <a
+        href="#lista-espera"
+        class="inline-flex items-center justify-center gap-gutter-sm px-gutter-lg py-3 rounded-full bg-light-primary text-light-on-primary hover:bg-light-primary-container transition-colors duration-state-change focus-visible:outline focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-light-primary"
+      >
+        <span class="font-label text-label-lg">Entrar na lista</span>
+      </a>
+    </div>
+  </header>
+
+  <main class="flex-1">
+    <!-- Hero Section with Chosen Logo & Waitlist Form -->
+    <section id="hero" class="w-full bg-light-surface">
+      <div class="max-w-[1200px] mx-auto px-gutter-md md:px-page-margin py-gutter-xl md:py-section grid grid-cols-1 lg:grid-cols-12 gap-gutter-xl items-center">
+        <!-- Left Copy + Waitlist Form Column -->
+        <div class="lg:col-span-7 flex flex-col gap-gutter-lg items-start">
+          <span class="inline-flex items-center gap-gutter-xs px-gutter-md py-2 rounded-full bg-light-surface-container-lowest border border-light-outline-variant text-light-on-surface">
+            <span class="material-symbols-outlined text-label-lg text-light-primary" aria-hidden="true">auto_awesome</span>
+            <span class="font-label text-label-sm">Pré-lançamento · Vagas para Diva Pro Fundadora</span>
+          </span>
+
+          <h1 class="font-display text-display-lg-mobile md:text-display-lg text-light-primary text-balance">
+            Transforme horários livres em agenda cheia como Diva Pro.
+          </h1>
+
+          <p class="font-body text-body-lg text-light-on-surface-variant max-w-prose text-pretty">
+            O Diva está chegando para conectar especialistas de cílios, unhas, bem-estar, saúde e estética a clientes da sua região. Entre na lista de espera para garantir acesso antecipado e benefícios de fundadora.
+          </p>
+
+          <!-- Waitlist Lead Capture Card -->
+          <div id="lista-espera" class="w-full rounded-lg bg-light-surface-container-low border border-light-outline-variant p-gutter-lg">
+            <form id="waitlist-form" class="grid grid-cols-1 sm:grid-cols-2 gap-gutter-md">
+              <div class="flex flex-col gap-gutter-xs">
+                <label for="pro-name" class="font-label text-label-sm text-light-on-surface">Seu nome</label>
+                <input
+                  id="pro-name"
+                  type="text"
+                  required
+                  placeholder="Ex.: Camila Ribeiro"
+                  class="w-full rounded bg-light-surface-container-lowest border border-light-outline-variant px-gutter-md py-2.5 text-body-md text-light-on-surface focus:border-light-primary focus:ring-1 focus:ring-light-primary"
+                />
+              </div>
+
+              <div class="flex flex-col gap-gutter-xs">
+                <label for="pro-contact" class="font-label text-label-sm text-light-on-surface">WhatsApp ou e-mail</label>
+                <input
+                  id="pro-contact"
+                  type="text"
+                  required
+                  placeholder="(11) 99999-9999"
+                  class="w-full rounded bg-light-surface-container-lowest border border-light-outline-variant px-gutter-md py-2.5 text-body-md text-light-on-surface focus:border-light-primary focus:ring-1 focus:ring-light-primary"
+                />
+              </div>
+
+              <div class="flex flex-col gap-gutter-xs">
+                <label for="pro-specialty" class="font-label text-label-sm text-light-on-surface">Especialidade principal</label>
+                <select
+                  id="pro-specialty"
+                  class="w-full rounded bg-light-surface-container-lowest border border-light-outline-variant px-gutter-md py-2.5 text-body-md text-light-on-surface focus:border-light-primary focus:ring-1 focus:ring-light-primary"
+                >
+                  <option value="Cílios e Sobrancelhas">Cílios &amp; Sobrancelhas</option>
+                  <option value="Manicure e Pedicure">Manicure &amp; Pedicure</option>
+                  <option value="Cabelo e Estética">Cabelo &amp; Estética</option>
+                  <option value="Bem-estar e Terapias">Bem-estar &amp; Terapias</option>
+                  <option value="Saúde e Fitness">Saúde &amp; Fitness</option>
+                </select>
+              </div>
+
+              <div class="flex flex-col gap-gutter-xs">
+                <label for="pro-mode" class="font-label text-label-sm text-light-on-surface">Onde você atende</label>
+                <select
+                  id="pro-mode"
+                  class="w-full rounded bg-light-surface-container-lowest border border-light-outline-variant px-gutter-md py-2.5 text-body-md text-light-on-surface focus:border-light-primary focus:ring-1 focus:ring-light-primary"
+                >
+                  <option value="Ambos">Em domicílio e no meu espaço</option>
+                  <option value="Domicílio">Somente em domicílio</option>
+                  <option value="Espaço próprio">Somente no meu espaço</option>
+                </select>
+              </div>
+
+              <div class="sm:col-span-2 flex flex-wrap items-center justify-between gap-gutter-md pt-gutter-xs">
+                <button
+                  id="waitlist-submit"
+                  type="submit"
+                  class="inline-flex items-center justify-center gap-gutter-sm px-gutter-lg py-3 rounded-full bg-light-primary text-light-on-primary hover:bg-light-primary-container transition-colors duration-state-change focus-visible:outline focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-light-primary disabled:opacity-60"
+                >
+                  <span class="font-label text-label-lg">Garantir vaga na lista de espera</span>
+                </button>
+                <span class="font-label text-label-sm text-light-on-surface-variant">Sem custo de inscrição · Vagas limitadas</span>
+              </div>
+              <p id="waitlist-error" hidden class="sm:col-span-2 font-body text-body-md text-light-error" role="alert"></p>
+            </form>
+
+            <div id="waitlist-success" hidden class="flex flex-col gap-gutter-xs py-gutter-sm">
+              <div class="flex items-center gap-gutter-sm text-light-primary">
+                <span class="material-symbols-outlined text-title-lg" aria-hidden="true">check_circle</span>
+                <span class="font-title text-title-lg">Vaga garantida na lista de espera!</span>
+              </div>
+              <p class="font-body text-body-md text-light-on-surface-variant">
+                Obrigado por se inscrever como Diva Pro Fundadora. Avisaremos você em primeira mão assim que abrirmos o acesso na sua cidade.
+              </p>
+            </div>
+          </div>
+        </div>
+
+        <!-- Right Visual Column: Chosen Logo as Hero Centerpiece -->
+        <div class="lg:col-span-5 flex justify-center">
+          <div class="w-full max-w-[440px] rounded-xl bg-light-surface-container-low border border-light-outline-variant p-gutter-lg flex flex-col items-center gap-gutter-md">
+            <img
+              src="/images/diva_logo_opt62.jpg"
+              alt="Logo oficial do Diva com silhueta feminina em traço contínuo"
+              class="w-full aspect-square object-contain rounded-lg"
+            />
+            <div class="w-full pt-gutter-sm border-t border-light-outline-variant flex items-center justify-between gap-gutter-sm">
+              <span class="font-label text-label-sm text-light-on-surface-variant">Turma Fundadora</span>
+              <span class="font-mono text-mono-md text-light-primary tabular-nums">Lista aberta</span>
+            </div>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- How It Works for Diva Pro Section -->
+    <section id="como-funciona" class="w-full bg-light-surface-container-low border-y border-light-outline-variant">
+      <div class="max-w-[1200px] mx-auto px-gutter-md md:px-page-margin py-gutter-xl md:py-section flex flex-col gap-gutter-xl">
+        <div class="flex flex-col gap-gutter-sm max-w-2xl">
+          <h2 class="font-headline text-headline-lg-mobile md:text-headline-lg text-light-primary text-balance">
+            Como você vai usar o Diva Pro desde o dia um.
+          </h2>
+          <p class="font-body text-body-md text-light-on-surface-variant text-pretty">
+            Feito para dar visibilidade local e autonomia real para profissionais que atendem mulheres — sem intermediários confusos.
+          </p>
+        </div>
+
+        <div class="grid grid-cols-1 md:grid-cols-2 gap-gutter-lg items-stretch">
+          <article class="h-full rounded-lg bg-light-surface-container-lowest border border-light-outline-variant p-gutter-lg flex flex-col gap-gutter-md">
+            <img
+              src="/images/landing_selfcare_home.jpg"
+              alt="Atendimento de autocuidado em domicílio com conforto e luz natural"
+              class="w-full h-56 object-cover rounded-md"
+            />
+            <header class="flex flex-col gap-gutter-xs">
+              <h3 class="font-title text-title-lg text-light-on-surface">1. Defina onde atende por serviço</h3>
+              <p class="font-label text-label-sm text-light-secondary">Domicílio, espaço próprio ou ambos</p>
+            </header>
+            <div>
+              <p class="font-body text-body-md text-light-on-surface-variant text-pretty">
+                Configure em segundos quais atendimentos faz na casa da cliente, quais realiza no seu estúdio ou consultório e sua região de cobertura.
+              </p>
+            </div>
+          </article>
+
+          <article class="h-full rounded-lg bg-light-surface-container-lowest border border-light-outline-variant p-gutter-lg flex flex-col gap-gutter-md">
+            <img
+              src="/images/landing_diva_pro.jpg"
+              alt="Especialista Diva Pro sorrindo em seu estúdio iluminado"
+              class="w-full h-56 object-cover rounded-md"
+            />
+            <header class="flex flex-col gap-gutter-xs">
+              <h3 class="font-title text-title-lg text-light-on-surface">2. Publique ofertas nos horários livres</h3>
+              <p class="font-label text-label-sm text-light-secondary">Agenda preenchida com previsibilidade</p>
+            </header>
+            <div>
+              <p class="font-body text-body-md text-light-on-surface-variant text-pretty">
+                Crie combos, pacotes ou condições especiais para dias de menor movimento e receba reservas confirmadas direto no app.
+              </p>
+            </div>
+          </article>
+        </div>
+      </div>
+    </section>
+
+    <!-- Offer Preview Section -->
+    <section id="ofertas" class="w-full bg-light-surface">
+      <div class="max-w-[1200px] mx-auto px-gutter-md md:px-page-margin py-gutter-xl md:py-section flex flex-col gap-gutter-xl">
+        <div class="flex flex-wrap items-end justify-between gap-gutter-md">
+          <div class="flex flex-col gap-gutter-xs">
+            <h2 class="font-headline text-headline-lg-mobile md:text-headline-lg text-light-primary">
+              Exemplos do que você poderá publicar
+            </h2>
+            <p class="font-body text-body-md text-light-on-surface-variant text-balance">
+              Assim suas ofertas aparecem para clientes da sua região assim que o app abrir.
+            </p>
+          </div>
+          <span class="font-label text-label-sm text-light-on-surface-variant">Você define preço, regra e local</span>
+        </div>
+
+        <div class="grid grid-cols-1 md:grid-cols-3 gap-gutter-lg items-stretch">
+          <article class="h-full rounded-lg bg-light-surface-container-low border border-light-outline-variant p-gutter-lg flex flex-col justify-between gap-gutter-md">
+            <div class="flex flex-col gap-gutter-sm">
+              <header class="flex flex-col gap-gutter-xs">
+                <span class="font-label text-label-sm text-light-secondary">Em domicílio ou no local</span>
+                <h3 class="font-title text-title-lg text-light-on-surface">Cílios Volume Brasileiro</h3>
+                <p class="font-body text-body-md text-light-on-surface-variant">Seu perfil · Diva Pro Fundadora</p>
+              </header>
+              <p class="font-body text-body-md text-light-on-surface-variant">
+                Aplicação completa com mapeamento personalizado e agenda aberta para horários de terça a quinta.
+              </p>
+            </div>
+            <footer class="pt-gutter-sm border-t border-light-outline-variant flex items-center justify-between gap-gutter-md">
+              <span class="font-title text-title-md text-light-primary tabular-nums">R$ 135,00</span>
+              <a href="#lista-espera" class="px-gutter-md py-2 rounded-full bg-light-primary text-light-on-primary hover:bg-light-primary-container transition-colors duration-state-change">
+                <span class="font-label text-label-lg">Quero publicar</span>
+              </a>
+            </footer>
+          </article>
+
+          <article class="h-full rounded-lg bg-light-surface-container-low border border-light-outline-variant p-gutter-lg flex flex-col justify-between gap-gutter-md">
+            <div class="flex flex-col gap-gutter-sm">
+              <header class="flex flex-col gap-gutter-xs">
+                <span class="font-label text-label-sm text-light-secondary">Em domicílio</span>
+                <h3 class="font-title text-title-lg text-light-on-surface">Manicure + Pedicure em Gel</h3>
+                <p class="font-body text-body-md text-light-on-surface-variant">Seu perfil · Diva Pro Fundadora</p>
+              </header>
+              <p class="font-body text-body-md text-light-on-surface-variant">
+                Combo promocional para preencher janelas da manhã com taxa de deslocamento clara antes da reserva.
+              </p>
+            </div>
+            <footer class="pt-gutter-sm border-t border-light-outline-variant flex items-center justify-between gap-gutter-md">
+              <span class="font-title text-title-md text-light-primary tabular-nums">R$ 115,00</span>
+              <a href="#lista-espera" class="px-gutter-md py-2 rounded-full bg-light-primary text-light-on-primary hover:bg-light-primary-container transition-colors duration-state-change">
+                <span class="font-label text-label-lg">Quero publicar</span>
+              </a>
+            </footer>
+          </article>
+
+          <article class="h-full rounded-lg bg-light-surface-container-low border border-light-outline-variant p-gutter-lg flex flex-col justify-between gap-gutter-md">
+            <div class="flex flex-col gap-gutter-sm">
+              <header class="flex flex-col gap-gutter-xs">
+                <span class="font-label text-label-sm text-light-secondary">No seu espaço</span>
+                <h3 class="font-title text-title-lg text-light-on-surface">Drenagem Linfática 60 min</h3>
+                <p class="font-body text-body-md text-light-on-surface-variant">Seu perfil · Diva Pro Fundadora</p>
+              </header>
+              <p class="font-body text-body-md text-light-on-surface-variant">
+                Sessão avulsa ou pacote mensal com confirmação automática e lembrete para reduzir faltas.
+              </p>
+            </div>
+            <footer class="pt-gutter-sm border-t border-light-outline-variant flex items-center justify-between gap-gutter-md">
+              <span class="font-title text-title-md text-light-primary tabular-nums">R$ 149,00</span>
+              <a href="#lista-espera" class="px-gutter-md py-2 rounded-full bg-light-primary text-light-on-primary hover:bg-light-primary-container transition-colors duration-state-change">
+                <span class="font-label text-label-lg">Quero publicar</span>
+              </a>
+            </footer>
+          </article>
+        </div>
+      </div>
+    </section>
+
+    <!-- Founder Benefits Section -->
+    <section id="recursos" class="w-full bg-light-surface-container-low border-t border-light-outline-variant">
+      <div class="max-w-[1200px] mx-auto px-gutter-md md:px-page-margin py-gutter-xl md:py-section flex flex-col gap-gutter-xl">
+        <div class="flex flex-col gap-gutter-sm max-w-2xl">
+          <h2 class="font-headline text-headline-lg-mobile md:text-headline-lg text-light-primary text-balance">
+            Vantagens da Turma Fundadora Diva Pro
+          </h2>
+          <p class="font-body text-body-md text-light-on-surface-variant text-pretty">
+            Quem entra na lista de espera agora ajuda a inaugurar a plataforma com condições exclusivas de lançamento.
+          </p>
+        </div>
+
+        <div class="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-4 gap-gutter-lg items-stretch">
+          <article class="h-full rounded-lg bg-light-surface-container-lowest border border-light-outline-variant p-gutter-lg flex flex-col gap-gutter-sm">
+            <span class="material-symbols-outlined text-headline-md text-light-primary" aria-hidden="true">workspace_premium</span>
+            <h3 class="font-title text-title-lg text-light-on-surface">Selo de Fundadora</h3>
+            <p class="font-body text-body-md text-light-on-surface-variant text-pretty">
+              Destaque visual permanente no perfil para transmitir confiança desde as primeiras buscas.
+            </p>
+          </article>
+
+          <article class="h-full rounded-lg bg-light-surface-container-lowest border border-light-outline-variant p-gutter-lg flex flex-col gap-gutter-sm">
+            <span class="material-symbols-outlined text-headline-md text-light-primary" aria-hidden="true">home_pin</span>
+            <h3 class="font-title text-title-lg text-light-on-surface">Atendimento flexível</h3>
+            <p class="font-body text-body-md text-light-on-surface-variant text-pretty">
+              Defina por serviço se atende em domicílio, no espaço próprio ou ambos, sem engessamento.
+            </p>
+          </article>
+
+          <article class="h-full rounded-lg bg-light-surface-container-lowest border border-light-outline-variant p-gutter-lg flex flex-col gap-gutter-sm">
+            <span class="material-symbols-outlined text-headline-md text-light-primary" aria-hidden="true">trending_up</span>
+            <h3 class="font-title text-title-lg text-light-on-surface">Prioridade na estreia</h3>
+            <p class="font-body text-body-md text-light-on-surface-variant text-pretty">
+              Seu portfólio fica pronto antes da abertura ao público para receber os primeiros pedidos.
+            </p>
+          </article>
+
+          <article class="h-full rounded-lg bg-light-surface-container-lowest border border-light-outline-variant p-gutter-lg flex flex-col gap-gutter-sm">
+            <span class="material-symbols-outlined text-headline-md text-light-primary" aria-hidden="true">calendar_month</span>
+            <h3 class="font-title text-title-lg text-light-on-surface">Menos ruído no WhatsApp</h3>
+            <p class="font-body text-body-md text-light-on-surface-variant text-pretty">
+              Clientes já veem preço, local e horários livres e confirmam direto sem idas e vindas.
+            </p>
+          </article>
+        </div>
+      </div>
+    </section>
+
+    <!-- Launch Conditions Section -->
+    <section id="planos" class="w-full bg-light-surface border-t border-light-outline-variant">
+      <div class="max-w-[1200px] mx-auto px-gutter-md md:px-page-margin py-gutter-xl md:py-section flex flex-col gap-gutter-xl">
+        <div class="flex flex-col gap-gutter-sm max-w-2xl">
+          <h2 class="font-headline text-headline-lg-mobile md:text-headline-lg text-light-primary text-balance">
+            Condição especial de pré-lançamento
+          </h2>
+          <p class="font-body text-body-md text-light-on-surface-variant text-pretty">
+            A inscrição na lista de espera é gratuita. Confira como funcionará para as profissionais fundadoras após o lançamento.
+          </p>
+        </div>
+
+        <div class="grid grid-cols-1 md:grid-cols-3 gap-gutter-lg items-stretch">
+          <article class="h-full rounded-lg bg-light-surface-container-low border border-light-outline-variant p-gutter-lg flex flex-col justify-between gap-gutter-lg">
+            <div class="flex flex-col gap-gutter-md">
+              <header class="flex flex-col gap-gutter-xs">
+                <span class="font-label text-label-sm text-light-secondary">Inscrição antecipada</span>
+                <h3 class="font-title text-title-lg text-light-on-surface">Lista de Espera</h3>
+                <p class="font-headline text-headline-md text-light-primary tabular-nums">
+                  R$ 0 <span class="font-body text-body-md text-light-on-surface-variant">/ agora</span>
+                </p>
+              </header>
+              <ul class="flex flex-col gap-gutter-sm text-body-md font-body text-light-on-surface-variant">
+                <li class="flex items-center gap-gutter-sm">
+                  <span class="material-symbols-outlined text-title-md text-light-primary" aria-hidden="true">check_circle</span>
+                  <span>Convite em primeira mão na sua cidade</span>
+                </li>
+                <li class="flex items-center gap-gutter-sm">
+                  <span class="material-symbols-outlined text-title-md text-light-primary" aria-hidden="true">check_circle</span>
+                  <span>Cadastro guiado do seu portfólio</span>
+                </li>
+                <li class="flex items-center gap-gutter-sm">
+                  <span class="material-symbols-outlined text-title-md text-light-primary" aria-hidden="true">check_circle</span>
+                  <span>Sem compromisso ou cartão de crédito</span>
+                </li>
+              </ul>
+            </div>
+            <a href="#lista-espera" class="w-full inline-flex items-center justify-center px-gutter-lg py-3 rounded-full bg-light-surface-container-lowest text-light-primary border border-light-outline-variant hover:bg-light-surface-container transition-colors duration-state-change">
+              <span class="font-label text-label-lg">Entrar gratuitamente</span>
+            </a>
+          </article>
+
+          <article class="h-full rounded-lg bg-light-surface-container-lowest border-2 border-light-primary p-gutter-lg flex flex-col justify-between gap-gutter-lg">
+            <div class="flex flex-col gap-gutter-md">
+              <header class="flex flex-col gap-gutter-xs">
+                <span class="font-label text-label-sm text-light-primary">Benefício da lista de espera</span>
+                <h3 class="font-title text-title-lg text-light-on-surface">Diva Pro Fundadora</h3>
+                <p class="font-headline text-headline-md text-light-primary tabular-nums">
+                  3 meses grátis <span class="font-body text-body-md text-light-on-surface-variant">/ no lançamento</span>
+                </p>
+              </header>
+              <ul class="flex flex-col gap-gutter-sm text-body-md font-body text-light-on-surface-variant">
+                <li class="flex items-center gap-gutter-sm">
+                  <span class="material-symbols-outlined text-title-md text-light-primary" aria-hidden="true">check_circle</span>
+                  <span>Ofertas e combos ilimitados no período</span>
+                </li>
+                <li class="flex items-center gap-gutter-sm">
+                  <span class="material-symbols-outlined text-title-md text-light-primary" aria-hidden="true">check_circle</span>
+                  <span>Posição prioritária nas buscas locais</span>
+                </li>
+                <li class="flex items-center gap-gutter-sm">
+                  <span class="material-symbols-outlined text-title-md text-light-primary" aria-hidden="true">check_circle</span>
+                  <span>Selo exclusivo de Diva Pro Fundadora</span>
+                </li>
+              </ul>
+            </div>
+            <a href="#lista-espera" class="w-full inline-flex items-center justify-center px-gutter-lg py-3 rounded-full bg-light-primary text-light-on-primary hover:bg-light-primary-container transition-colors duration-state-change">
+              <span class="font-label text-label-lg">Garantir vaga de fundadora</span>
+            </a>
+          </article>
+
+          <article class="h-full rounded-lg bg-light-surface-container-low border border-light-outline-variant p-gutter-lg flex flex-col justify-between gap-gutter-lg">
+            <div class="flex flex-col gap-gutter-md">
+              <header class="flex flex-col gap-gutter-xs">
+                <span class="font-label text-label-sm text-light-secondary">Após os 3 meses</span>
+                <h3 class="font-title text-title-lg text-light-on-surface">Plano Essencial</h3>
+                <p class="font-headline text-headline-md text-light-primary tabular-nums">
+                  R$ 0 <span class="font-body text-body-md text-light-on-surface-variant">/ para sempre</span>
+                </p>
+              </header>
+              <ul class="flex flex-col gap-gutter-sm text-body-md font-body text-light-on-surface-variant">
+                <li class="flex items-center gap-gutter-sm">
+                  <span class="material-symbols-outlined text-title-md text-light-primary" aria-hidden="true">check_circle</span>
+                  <span>Perfil verificado com portfólio</span>
+                </li>
+                <li class="flex items-center gap-gutter-sm">
+                  <span class="material-symbols-outlined text-title-md text-light-primary" aria-hidden="true">check_circle</span>
+                  <span>Até 5 serviços ou ofertas ativas</span>
+                </li>
+                <li class="flex items-center gap-gutter-sm">
+                  <span class="material-symbols-outlined text-title-md text-light-primary" aria-hidden="true">check_circle</span>
+                  <span>Ou upgrade opcional para Destaque</span>
+                </li>
+              </ul>
+            </div>
+            <a href="#lista-espera" class="w-full inline-flex items-center justify-center px-gutter-lg py-3 rounded-full bg-light-surface-container-lowest text-light-primary border border-light-outline-variant hover:bg-light-surface-container transition-colors duration-state-change">
+              <span class="font-label text-label-lg">Reservar meu lugar</span>
+            </a>
+          </article>
+        </div>
+      </div>
+    </section>
+
+    <!-- Early-Access Pro Testimonials Section -->
+    <section id="depoimentos" class="w-full bg-light-surface-container-low border-t border-light-outline-variant">
+      <div class="max-w-[1200px] mx-auto px-gutter-md md:px-page-margin py-gutter-xl md:py-section flex flex-col gap-gutter-xl">
+        <div class="flex flex-col gap-gutter-sm max-w-2xl">
+          <h2 class="font-headline text-headline-lg-mobile md:text-headline-lg text-light-primary text-balance">
+            Quem já garantiu lugar na turma fundadora
+          </h2>
+          <p class="font-body text-body-md text-light-on-surface-variant text-pretty">
+            Especialistas que participaram das primeiras conversas e estão prontas para estrear como Diva Pro.
+          </p>
+        </div>
+
+        <div class="grid grid-cols-1 md:grid-cols-3 gap-gutter-lg items-stretch">
+          <article class="h-full rounded-lg bg-light-surface-container-lowest border border-light-outline-variant p-gutter-lg flex flex-col justify-between gap-gutter-md">
+            <p class="font-body text-body-md text-light-on-surface text-pretty">
+              “Finalmente um app pensado para quem atende mulheres, onde posso separar o que faço no estúdio do que aceito atender em domicílio.”
+            </p>
+            <footer class="pt-gutter-sm border-t border-light-outline-variant flex flex-col gap-gutter-xs">
+              <span class="font-title text-title-md text-light-on-surface">Camila R.</span>
+              <span class="font-label text-label-sm text-light-secondary">Lash Designer · São Paulo</span>
+            </footer>
+          </article>
+
+          <article class="h-full rounded-lg bg-light-surface-container-lowest border border-light-outline-variant p-gutter-lg flex flex-col justify-between gap-gutter-md">
+            <p class="font-body text-body-md text-light-on-surface text-pretty">
+              “Quero parar de perder horários de terça e quarta. Poder publicar ofertas diretas para clientes da minha região faz toda diferença.”
+            </p>
+            <footer class="pt-gutter-sm border-t border-light-outline-variant flex flex-col gap-gutter-xs">
+              <span class="font-title text-title-md text-light-on-surface">Juliana M.</span>
+              <span class="font-label text-label-sm text-light-secondary">Nail Artist · Belo Horizonte</span>
+            </footer>
+          </article>
+
+          <article class="h-full rounded-lg bg-light-surface-container-lowest border border-light-outline-variant p-gutter-lg flex flex-col justify-between gap-gutter-md">
+            <p class="font-body text-body-md text-light-on-surface text-pretty">
+              “Entrei na lista para ter meu perfil pronto na estreia. A proposta de acolhimento e clareza nos valores combina muito com o meu trabalho.”
+            </p>
+            <footer class="pt-gutter-sm border-t border-light-outline-variant flex flex-col gap-gutter-xs">
+              <span class="font-title text-title-md text-light-on-surface">Dra. Beatriz L.</span>
+              <span class="font-label text-label-sm text-light-secondary">Fisioterapeuta &amp; Drenagem · Curitiba</span>
+            </footer>
+          </article>
+        </div>
+      </div>
+    </section>
+  </main>
+
+  <!-- Footer -->
+  <footer class="w-full border-t border-light-outline-variant bg-light-surface-container-low">
+    <div class="max-w-[1200px] mx-auto px-gutter-md md:px-page-margin py-gutter-lg flex flex-wrap items-center justify-between gap-gutter-md">
+      <div class="flex items-center gap-gutter-sm">
+        <span class="font-headline text-headline-md text-light-primary">diva</span>
+        <span class="font-body text-body-md text-light-on-surface-variant">· Lista de Espera Diva Pro</span>
+      </div>
+      <span class="font-label text-label-sm text-light-on-surface-variant">© 2026 Diva. Feito de mulher para mulher.</span>
+    </div>
+  </footer>
+
+  <script>
+    const form = document.getElementById('waitlist-form') as HTMLFormElement | null;
+    const success = document.getElementById('waitlist-success');
+    const errorEl = document.getElementById('waitlist-error');
+    const submitBtn = document.getElementById('waitlist-submit') as HTMLButtonElement | null;
+
+    if (form && success) {
+      form.addEventListener('submit', async (event) => {
+        event.preventDefault();
+        errorEl?.setAttribute('hidden', '');
+
+        const name = (document.getElementById('pro-name') as HTMLInputElement | null)?.value.trim() ?? '';
+        const contact = (document.getElementById('pro-contact') as HTMLInputElement | null)?.value.trim() ?? '';
+        const specialty = (document.getElementById('pro-specialty') as HTMLSelectElement | null)?.value ?? '';
+        const mode = (document.getElementById('pro-mode') as HTMLSelectElement | null)?.value ?? '';
+
+        if (submitBtn) {
+          submitBtn.disabled = true;
+          const label = submitBtn.querySelector('span');
+          if (label) label.textContent = 'Enviando...';
+        }
+
+        try {
+          const response = await fetch('/api/waitlist', {
+            method: 'POST',
+            headers: { 'Content-Type': 'application/json' },
+            body: JSON.stringify({ type: 'pro', name, contact, specialty, mode }),
+          });
+
+          if (!response.ok) {
+            throw new Error('Request failed');
+          }
+
+          form.setAttribute('hidden', '');
+          success.removeAttribute('hidden');
+        } catch {
+          if (errorEl) {
+            errorEl.textContent = 'Não foi possível enviar sua inscrição agora. Tente novamente em instantes.';
+            errorEl.removeAttribute('hidden');
+          }
+          if (submitBtn) {
+            submitBtn.disabled = false;
+            const label = submitBtn.querySelector('span');
+            if (label) label.textContent = 'Garantir vaga na lista de espera';
+          }
+        }
+      });
+    }
+  </script>
+</BaseLayout>
