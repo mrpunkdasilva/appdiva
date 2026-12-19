@@ -1,0 +1,16 @@
+services:
+  mongodb:
+    image: mongo:8
+    container_name: diva-mongodb
+    restart: unless-stopped
+    ports:
+      - '127.0.0.1:27023:27017'
+    environment:
+      MONGO_INITDB_ROOT_USERNAME: diva
+      MONGO_INITDB_ROOT_PASSWORD: diva_local_password
+      MONGO_INITDB_DATABASE: diva
+    volumes:
+      - diva_mongodb_data:/data/db
+
+volumes:
+  diva_mongodb_data:
