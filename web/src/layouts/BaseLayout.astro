@@ -4,12 +4,22 @@ import '../styles/global.css';
 interface Props {
   title: string;
   description?: string;
+  robots?: string;
+  ogType?: 'website' | 'article';
+  jsonLd?: Record<string, unknown> | Record<string, unknown>[];
 }
 
 const {
   title,
-  description = 'Todo o universo feminino, no seu tempo e no seu lugar. Descubra ofertas reais de cílios, manicure, bem-estar, saúde e estética com especialistas mulheres.',
+  description = 'Todo o universo feminino, no seu tempo e no seu lugar. Descubra ofertas de cílios, manicure, bem-estar, saúde e estética com especialistas mulheres.',
+  robots = 'index,follow',
+  ogType = 'website',
+  jsonLd,
 } = Astro.props;
+
+const canonicalURL = Astro.site ? new URL(Astro.url.pathname, Astro.site) : null;
+const ogImageURL = Astro.site ? new URL('/images/diva_logo_opt62.jpg', Astro.site) : null;
+const schemas = jsonLd ? (Array.isArray(jsonLd) ? jsonLd : [jsonLd]) : [];
 ---
 
 <!doctype html>
@@ -19,6 +29,25 @@ const {
     <meta name="viewport" content="width=device-width, initial-scale=1.0, viewport-fit=cover" />
     <title>{title}</title>
     <meta name="description" content={description} />
+    <meta name="robots" content={robots} />
+    {canonicalURL && <link rel="canonical" href={canonicalURL.href} />}
+
+    <!-- Open Graph -->
+    <meta property="og:locale" content="pt_BR" />
+    <meta property="og:type" content={ogType} />
+    <meta property="og:site_name" content="Diva" />
+    <meta property="og:title" content={title} />
+    <meta property="og:description" content={description} />
+    {canonicalURL && <meta property="og:url" content={canonicalURL.href} />}
+    {ogImageURL && <meta property="og:image" content={ogImageURL.href} />}
+    <meta property="og:image:alt" content="Logo oficial do Diva com silhueta feminina em traço contínuo" />
+
+    <!-- Twitter Card -->
+    <meta name="twitter:card" content="summary_large_image" />
+    <meta name="twitter:title" content={title} />
+    <meta name="twitter:description" content={description} />
+    {ogImageURL && <meta name="twitter:image" content={ogImageURL.href} />}
+
     <link rel="icon" type="image/jpeg" href="/images/diva_logo_opt62.jpg" />
     <link rel="preconnect" href="https://fonts.googleapis.com" />
     <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
@@ -30,6 +59,12 @@ const {
       href="https://fonts.googleapis.com/css2?family=Material+Symbols+Outlined:opsz,wght,FILL,GRAD@24,400,0..1,0&icon_names=android,auto_awesome,calendar_month,check,check_circle,close,home_pin,local_offer,menu,phone_iphone,schedule,shop,trending_up,verified_user,workspace_premium&display=swap"
       rel="stylesheet"
     />
+
+    {
+      schemas.map((schema) => (
+        <script is:inline type="application/ld+json" set:html={JSON.stringify(schema)} />
+      ))
+    }
   </head>
   <body class="bg-light-surface text-light-on-surface font-body antialiased min-h-screen flex flex-col">
     <a

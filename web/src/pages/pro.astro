@@ -6,9 +6,41 @@ import landingDivaPro from '../assets/images/landing_diva_pro.jpg';
 import landingSelfcareHome from '../assets/images/landing_selfcare_home.jpg';
 import SiteHeader from '../components/SiteHeader.astro';
 import BaseLayout from '../layouts/BaseLayout.astro';
+
+const faqItems = [
+  {
+    question: 'Preciso pagar algo para entrar na lista?',
+    answer: 'Não. A inscrição na lista de espera é gratuita e não pede cartão de crédito.',
+  },
+  {
+    question: 'Posso atender só em domicílio ou só no meu espaço?',
+    answer: 'Sim. Você configura a modalidade de atendimento separadamente para cada serviço que publicar.',
+  },
+  {
+    question: 'Quando recebo o convite de acesso?',
+    answer: 'Enviaremos o convite assim que abrirmos o cadastro antecipado da turma fundadora na sua região.',
+  },
+];
+
+const faqJsonLd = {
+  '@context': 'https://schema.org',
+  '@type': 'FAQPage',
+  mainEntity: faqItems.map((item) => ({
+    '@type': 'Question',
+    name: item.question,
+    acceptedAnswer: {
+      '@type': 'Answer',
+      text: item.answer,
+    },
+  })),
+};
 ---
 
-<BaseLayout title="Diva Pro | Lista de Espera (Pré-lançamento)">
+<BaseLayout
+  title="Diva Pro | Lista de Espera (Pré-lançamento)"
+  description="Entre na lista de espera da Turma Fundadora Diva Pro. Publique ofertas, defina atendimento em domicílio ou no seu espaço e receba reservas pelo app."
+  jsonLd={faqJsonLd}
+>
   <SiteHeader currentPage="pro" />
 
   <main id="main-content" tabindex="-1" class="flex-1 focus:outline-none">
@@ -457,26 +489,16 @@ import BaseLayout from '../layouts/BaseLayout.astro';
         </div>
 
         <div class="grid grid-cols-1 md:grid-cols-3 gap-gutter-lg items-stretch">
-          <article class="h-full rounded-lg bg-light-surface-container-lowest border border-light-outline-variant p-gutter-lg flex flex-col gap-gutter-sm">
-            <h3 class="font-title text-title-md text-light-on-surface">Preciso pagar algo para entrar na lista?</h3>
-            <p class="font-body text-body-md text-light-on-surface-variant text-pretty">
-              Não. A inscrição na lista de espera é gratuita e não pede cartão de crédito.
-            </p>
-          </article>
-
-          <article class="h-full rounded-lg bg-light-surface-container-lowest border border-light-outline-variant p-gutter-lg flex flex-col gap-gutter-sm">
-            <h3 class="font-title text-title-md text-light-on-surface">Posso atender só em domicílio ou só no meu espaço?</h3>
-            <p class="font-body text-body-md text-light-on-surface-variant text-pretty">
-              Sim. Você configura a modalidade de atendimento separadamente para cada serviço que publicar.
-            </p>
-          </article>
-
-          <article class="h-full rounded-lg bg-light-surface-container-lowest border border-light-outline-variant p-gutter-lg flex flex-col gap-gutter-sm">
-            <h3 class="font-title text-title-md text-light-on-surface">Quando recebo o convite de acesso?</h3>
-            <p class="font-body text-body-md text-light-on-surface-variant text-pretty">
-              Enviaremos o convite assim que abrirmos o cadastro antecipado da turma fundadora na sua região.
-            </p>
-          </article>
+          {
+            faqItems.map((item) => (
+              <article class="h-full rounded-lg bg-light-surface-container-lowest border border-light-outline-variant p-gutter-lg flex flex-col gap-gutter-sm">
+                <h3 class="font-title text-title-md text-light-on-surface">{item.question}</h3>
+                <p class="font-body text-body-md text-light-on-surface-variant text-pretty">
+                  {item.answer}
+                </p>
+              </article>
+            ))
+          }
         </div>
       </div>
     </section>

@@ -1,0 +1,5 @@
+User-agent: *
+Allow: /
+Disallow: /api/
+
+Sitemap: https://divawaitlist.vercel.app/sitemap-index.xml

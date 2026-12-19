@@ -6,9 +6,32 @@ import landingDivaPro from '../assets/images/landing_diva_pro.jpg';
 import landingSelfcareHome from '../assets/images/landing_selfcare_home.jpg';
 import SiteHeader from '../components/SiteHeader.astro';
 import BaseLayout from '../layouts/BaseLayout.astro';
+
+const siteUrl = Astro.site?.href;
+const jsonLd = [
+  {
+    '@context': 'https://schema.org',
+    '@type': 'Organization',
+    name: 'Diva',
+    description:
+      'Ecossistema feminino de beleza, bem-estar e saúde conectando clientes e profissionais em domicílio ou no espaço da Diva Pro.',
+    ...(siteUrl ? { url: siteUrl } : {}),
+  },
+  {
+    '@context': 'https://schema.org',
+    '@type': 'WebSite',
+    name: 'Diva',
+    inLanguage: 'pt-BR',
+    ...(siteUrl ? { url: siteUrl } : {}),
+  },
+];
 ---
 
-<BaseLayout title="Diva | Todo o universo feminino em um só lugar">
+<BaseLayout
+  title="Diva | Todo o universo feminino em um só lugar"
+  description="Descubra serviços de cílios, manicure, bem-estar, saúde e estética com especialistas mulheres, em domicílio ou no espaço da Diva Pro."
+  jsonLd={jsonLd}
+>
   <SiteHeader currentPage="home" />
 
   <main id="main-content" tabindex="-1" class="flex-1 focus:outline-none">
