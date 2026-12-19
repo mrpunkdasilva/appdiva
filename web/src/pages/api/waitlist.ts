@@ -7,6 +7,7 @@ import {
   type WaitlistType,
 } from '../../lib/email-templates';
 import { getDatabase } from '../../lib/mongodb';
+import { isEmailContact, isValidContact } from '../../lib/validation';
 
 export const prerender = false;
 
@@ -44,8 +45,12 @@ export const POST: APIRoute = async ({ request }) => {
     return jsonResponse({ error: 'Invalid waitlist type.' }, 400);
   }
 
-  if (!name || !contact) {
-    return jsonResponse({ error: 'Name and contact are required.' }, 400);
+  if (!name || name.length < 2) {
+    return jsonResponse({ error: 'Informe seu nome completo.' }, 400);
+  }
+
+  if (!contact || !isValidContact(contact)) {
+    return jsonResponse({ error: 'Informe um WhatsApp com DDD ou um e-mail válido.' }, 400);
   }
 
   const entry = {
@@ -79,7 +84,7 @@ export const POST: APIRoute = async ({ request }) => {
     const tasks: Promise<unknown>[] = [];
 
     // Send confirmation email when the user provided an email address
-    if (EMAIL_REGEX.test(contact)) {
+    if (isEmailContact(contact)) {
       const confirmationEmail = buildWaitlistConfirmationEmail(entry);
       tasks.push(
         resend.emails.send({

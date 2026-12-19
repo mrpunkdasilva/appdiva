@@ -27,11 +27,17 @@ const {
       rel="stylesheet"
     />
     <link
-      href="https://fonts.googleapis.com/css2?family=Material+Symbols+Outlined:wght,FILL@100..700,0..1&display=block"
+      href="https://fonts.googleapis.com/css2?family=Material+Symbols+Outlined:opsz,wght,FILL,GRAD@24,400,0..1,0&icon_names=android,auto_awesome,calendar_month,check,check_circle,close,home_pin,local_offer,menu,phone_iphone,schedule,shop,trending_up,verified_user,workspace_premium&display=swap"
       rel="stylesheet"
     />
   </head>
   <body class="bg-light-surface text-light-on-surface font-body antialiased min-h-screen flex flex-col">
+    <a
+      href="#main-content"
+      class="sr-only focus:not-sr-only focus:fixed focus:top-4 focus:left-4 focus:z-50 focus:px-gutter-lg focus:py-3 focus:rounded-full focus:bg-light-primary focus:text-light-on-primary focus:font-label focus:text-label-lg"
+    >
+      Pular para o conteúdo principal
+    </a>
     <slot />
   </body>
 </html>

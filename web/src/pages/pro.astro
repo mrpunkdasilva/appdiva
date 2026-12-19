@@ -1,38 +1,17 @@
 ---
+import { Image } from 'astro:assets';
+
+import divaLogo from '../assets/images/diva_logo_opt62.jpg';
+import landingDivaPro from '../assets/images/landing_diva_pro.jpg';
+import landingSelfcareHome from '../assets/images/landing_selfcare_home.jpg';
+import SiteHeader from '../components/SiteHeader.astro';
 import BaseLayout from '../layouts/BaseLayout.astro';
 ---
 
 <BaseLayout title="Diva Pro | Lista de Espera (Pré-lançamento)">
-  <!-- Top Navigation -->
-  <header class="w-full border-b border-light-outline-variant bg-light-surface">
-    <div class="max-w-[1200px] mx-auto px-gutter-md md:px-page-margin py-gutter-md flex items-center justify-between gap-gutter-md">
-      <a href="/" class="flex items-center gap-gutter-sm">
-        <span class="font-headline text-headline-md text-light-primary tracking-tight">diva</span>
-        <span class="font-label text-label-sm px-gutter-sm py-1 rounded-full bg-light-secondary-container text-light-on-secondary-container">Pro</span>
-      </a>
+  <SiteHeader currentPage="pro" />
 
-      <nav class="hidden md:flex items-center gap-gutter-xl" aria-label="Navegação principal">
-        <a href="#como-funciona" class="font-label text-label-lg text-light-on-surface-variant hover:text-light-primary transition-colors duration-state-change">
-          Como funciona
-        </a>
-        <a href="#recursos" class="font-label text-label-lg text-light-on-surface-variant hover:text-light-primary transition-colors duration-state-change">
-          Vantagens
-        </a>
-        <a href="#planos" class="font-label text-label-lg text-light-on-surface-variant hover:text-light-primary transition-colors duration-state-change">
-          Condição de lançamento
-        </a>
-      </nav>
-
-      <a
-        href="#lista-espera"
-        class="inline-flex items-center justify-center gap-gutter-sm px-gutter-lg py-3 rounded-full bg-light-primary text-light-on-primary hover:bg-light-primary-container transition-colors duration-state-change focus-visible:outline focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-light-primary"
-      >
-        <span class="font-label text-label-lg">Entrar na lista</span>
-      </a>
-    </div>
-  </header>
-
-  <main class="flex-1">
+  <main id="main-content" tabindex="-1" class="flex-1 focus:outline-none">
     <!-- Hero Section with Chosen Logo & Waitlist Form -->
     <section id="hero" class="w-full bg-light-surface">
       <div class="max-w-[1200px] mx-auto px-gutter-md md:px-page-margin py-gutter-xl md:py-section grid grid-cols-1 lg:grid-cols-12 gap-gutter-xl items-center">
@@ -53,34 +32,49 @@ import BaseLayout from '../layouts/BaseLayout.astro';
 
           <!-- Waitlist Lead Capture Card -->
           <div id="lista-espera" class="w-full rounded-lg bg-light-surface-container-low border border-light-outline-variant p-gutter-lg">
-            <form id="waitlist-form" class="grid grid-cols-1 sm:grid-cols-2 gap-gutter-md">
+            <form id="waitlist-form" novalidate class="grid grid-cols-1 sm:grid-cols-2 gap-gutter-md">
               <div class="flex flex-col gap-gutter-xs">
-                <label for="pro-name" class="font-label text-label-sm text-light-on-surface">Seu nome</label>
+                <label for="pro-name" class="font-label text-label-sm text-light-on-surface">
+                  Seu nome <span class="text-light-secondary">(obrigatório)</span>
+                </label>
                 <input
                   id="pro-name"
+                  name="name"
                   type="text"
                   required
+                  aria-required="true"
+                  autocomplete="name"
                   placeholder="Ex.: Camila Ribeiro"
-                  class="w-full rounded bg-light-surface-container-lowest border border-light-outline-variant px-gutter-md py-2.5 text-body-md text-light-on-surface focus:border-light-primary focus:ring-1 focus:ring-light-primary"
+                  class="w-full min-h-11 rounded bg-light-surface-container-lowest border border-light-outline-variant px-gutter-md py-2.5 text-body-md text-light-on-surface focus:border-light-primary focus:ring-1 focus:ring-light-primary"
                 />
               </div>
 
               <div class="flex flex-col gap-gutter-xs">
-                <label for="pro-contact" class="font-label text-label-sm text-light-on-surface">WhatsApp ou e-mail</label>
+                <label for="pro-contact" class="font-label text-label-sm text-light-on-surface">
+                  WhatsApp ou e-mail <span class="text-light-secondary">(obrigatório)</span>
+                </label>
                 <input
                   id="pro-contact"
+                  name="contact"
                   type="text"
                   required
-                  placeholder="(11) 99999-9999"
-                  class="w-full rounded bg-light-surface-container-lowest border border-light-outline-variant px-gutter-md py-2.5 text-body-md text-light-on-surface focus:border-light-primary focus:ring-1 focus:ring-light-primary"
+                  aria-required="true"
+                  aria-describedby="pro-contact-hint waitlist-error"
+                  autocomplete="email"
+                  placeholder="(11) 99999-9999 ou seu@email.com"
+                  class="w-full min-h-11 rounded bg-light-surface-container-lowest border border-light-outline-variant px-gutter-md py-2.5 text-body-md text-light-on-surface focus:border-light-primary focus:ring-1 focus:ring-light-primary"
                 />
+                <span id="pro-contact-hint" class="font-body text-label-sm font-normal text-light-on-surface-variant">
+                  Se informar e-mail, enviaremos a confirmação na hora.
+                </span>
               </div>
 
               <div class="flex flex-col gap-gutter-xs">
                 <label for="pro-specialty" class="font-label text-label-sm text-light-on-surface">Especialidade principal</label>
                 <select
                   id="pro-specialty"
-                  class="w-full rounded bg-light-surface-container-lowest border border-light-outline-variant px-gutter-md py-2.5 text-body-md text-light-on-surface focus:border-light-primary focus:ring-1 focus:ring-light-primary"
+                  name="specialty"
+                  class="w-full min-h-11 rounded bg-light-surface-container-lowest border border-light-outline-variant px-gutter-md py-2.5 text-body-md text-light-on-surface focus:border-light-primary focus:ring-1 focus:ring-light-primary"
                 >
                   <option value="Cílios e Sobrancelhas">Cílios &amp; Sobrancelhas</option>
                   <option value="Manicure e Pedicure">Manicure &amp; Pedicure</option>
@@ -94,7 +88,8 @@ import BaseLayout from '../layouts/BaseLayout.astro';
                 <label for="pro-mode" class="font-label text-label-sm text-light-on-surface">Onde você atende</label>
                 <select
                   id="pro-mode"
-                  class="w-full rounded bg-light-surface-container-lowest border border-light-outline-variant px-gutter-md py-2.5 text-body-md text-light-on-surface focus:border-light-primary focus:ring-1 focus:ring-light-primary"
+                  name="mode"
+                  class="w-full min-h-11 rounded bg-light-surface-container-lowest border border-light-outline-variant px-gutter-md py-2.5 text-body-md text-light-on-surface focus:border-light-primary focus:ring-1 focus:ring-light-primary"
                 >
                   <option value="Ambos">Em domicílio e no meu espaço</option>
                   <option value="Domicílio">Somente em domicílio</option>
@@ -106,7 +101,7 @@ import BaseLayout from '../layouts/BaseLayout.astro';
                 <button
                   id="waitlist-submit"
                   type="submit"
-                  class="inline-flex items-center justify-center gap-gutter-sm px-gutter-lg py-3 rounded-full bg-light-primary text-light-on-primary hover:bg-light-primary-container transition-colors duration-state-change focus-visible:outline focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-light-primary disabled:opacity-60"
+                  class="inline-flex items-center justify-center gap-gutter-sm px-gutter-lg py-3 min-h-11 rounded-full bg-light-primary text-light-on-primary hover:bg-light-primary-container transition-colors duration-state-change focus-visible:outline focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-light-primary disabled:opacity-60"
                 >
                   <span class="font-label text-label-lg">Garantir vaga na lista de espera</span>
                 </button>
@@ -115,13 +110,13 @@ import BaseLayout from '../layouts/BaseLayout.astro';
               <p id="waitlist-error" hidden class="sm:col-span-2 font-body text-body-md text-light-error" role="alert"></p>
             </form>
 
-            <div id="waitlist-success" hidden class="flex flex-col gap-gutter-xs py-gutter-sm">
+            <div id="waitlist-success" hidden role="status" tabindex="-1" class="flex flex-col gap-gutter-xs py-gutter-sm focus:outline-none">
               <div class="flex items-center gap-gutter-sm text-light-primary">
                 <span class="material-symbols-outlined text-title-lg" aria-hidden="true">check_circle</span>
                 <span class="font-title text-title-lg">Vaga garantida na lista de espera!</span>
               </div>
               <p class="font-body text-body-md text-light-on-surface-variant">
-                Obrigado por se inscrever como Diva Pro Fundadora. Avisaremos você em primeira mão assim que abrirmos o acesso na sua cidade.
+                Obrigada por se inscrever como Diva Pro Fundadora. Avisaremos você em primeira mão assim que abrirmos o acesso na sua cidade.
               </p>
             </div>
           </div>
@@ -130,9 +125,13 @@ import BaseLayout from '../layouts/BaseLayout.astro';
         <!-- Right Visual Column: Chosen Logo as Hero Centerpiece -->
         <div class="lg:col-span-5 flex justify-center">
           <div class="w-full max-w-[440px] rounded-xl bg-light-surface-container-low border border-light-outline-variant p-gutter-lg flex flex-col items-center gap-gutter-md">
-            <img
-              src="/images/diva_logo_opt62.jpg"
+            <Image
+              src={divaLogo}
               alt="Logo oficial do Diva com silhueta feminina em traço contínuo"
+              widths={[360, 440, 880]}
+              sizes="(max-width: 1024px) 90vw, 400px"
+              fetchpriority="high"
+              loading="eager"
               class="w-full aspect-square object-contain rounded-lg"
             />
             <div class="w-full pt-gutter-sm border-t border-light-outline-variant flex items-center justify-between gap-gutter-sm">
@@ -145,7 +144,7 @@ import BaseLayout from '../layouts/BaseLayout.astro';
     </section>
 
     <!-- How It Works for Diva Pro Section -->
-    <section id="como-funciona" class="w-full bg-light-surface-container-low border-y border-light-outline-variant">
+    <section id="como-funciona" class="defer-section w-full bg-light-surface-container-low border-y border-light-outline-variant">
       <div class="max-w-[1200px] mx-auto px-gutter-md md:px-page-margin py-gutter-xl md:py-section flex flex-col gap-gutter-xl">
         <div class="flex flex-col gap-gutter-sm max-w-2xl">
           <h2 class="font-headline text-headline-lg-mobile md:text-headline-lg text-light-primary text-balance">
@@ -158,9 +157,12 @@ import BaseLayout from '../layouts/BaseLayout.astro';
 
         <div class="grid grid-cols-1 md:grid-cols-2 gap-gutter-lg items-stretch">
           <article class="h-full rounded-lg bg-light-surface-container-lowest border border-light-outline-variant p-gutter-lg flex flex-col gap-gutter-md">
-            <img
-              src="/images/landing_selfcare_home.jpg"
+            <Image
+              src={landingSelfcareHome}
               alt="Atendimento de autocuidado em domicílio com conforto e luz natural"
+              widths={[400, 640]}
+              sizes="(max-width: 768px) 92vw, 540px"
+              loading="lazy"
               class="w-full h-56 object-cover rounded-md"
             />
             <header class="flex flex-col gap-gutter-xs">
@@ -175,9 +177,12 @@ import BaseLayout from '../layouts/BaseLayout.astro';
           </article>
 
           <article class="h-full rounded-lg bg-light-surface-container-lowest border border-light-outline-variant p-gutter-lg flex flex-col gap-gutter-md">
-            <img
-              src="/images/landing_diva_pro.jpg"
+            <Image
+              src={landingDivaPro}
               alt="Especialista Diva Pro sorrindo em seu estúdio iluminado"
+              widths={[400, 640]}
+              sizes="(max-width: 768px) 92vw, 540px"
+              loading="lazy"
               class="w-full h-56 object-cover rounded-md"
             />
             <header class="flex flex-col gap-gutter-xs">
@@ -195,7 +200,7 @@ import BaseLayout from '../layouts/BaseLayout.astro';
     </section>
 
     <!-- Offer Preview Section -->
-    <section id="ofertas" class="w-full bg-light-surface">
+    <section id="ofertas" class="defer-section w-full bg-light-surface">
       <div class="max-w-[1200px] mx-auto px-gutter-md md:px-page-margin py-gutter-xl md:py-section flex flex-col gap-gutter-xl">
         <div class="flex flex-wrap items-end justify-between gap-gutter-md">
           <div class="flex flex-col gap-gutter-xs">
@@ -203,7 +208,7 @@ import BaseLayout from '../layouts/BaseLayout.astro';
               Exemplos do que você poderá publicar
             </h2>
             <p class="font-body text-body-md text-light-on-surface-variant text-balance">
-              Assim suas ofertas aparecem para clientes da sua região assim que o app abrir.
+              Assim suas ofertas vão aparecer para clientes da sua região assim que o app abrir.
             </p>
           </div>
           <span class="font-label text-label-sm text-light-on-surface-variant">Você define preço, regra e local</span>
@@ -223,7 +228,10 @@ import BaseLayout from '../layouts/BaseLayout.astro';
             </div>
             <footer class="pt-gutter-sm border-t border-light-outline-variant flex items-center justify-between gap-gutter-md">
               <span class="font-title text-title-md text-light-primary tabular-nums">R$ 135,00</span>
-              <a href="#lista-espera" class="px-gutter-md py-2 rounded-full bg-light-primary text-light-on-primary hover:bg-light-primary-container transition-colors duration-state-change">
+              <a
+                href="#lista-espera"
+                class="inline-flex items-center justify-center min-h-11 px-gutter-md py-2 rounded-full bg-light-primary text-light-on-primary hover:bg-light-primary-container transition-colors duration-state-change focus-visible:outline focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-light-primary"
+              >
                 <span class="font-label text-label-lg">Quero publicar</span>
               </a>
             </footer>
@@ -242,7 +250,10 @@ import BaseLayout from '../layouts/BaseLayout.astro';
             </div>
             <footer class="pt-gutter-sm border-t border-light-outline-variant flex items-center justify-between gap-gutter-md">
               <span class="font-title text-title-md text-light-primary tabular-nums">R$ 115,00</span>
-              <a href="#lista-espera" class="px-gutter-md py-2 rounded-full bg-light-primary text-light-on-primary hover:bg-light-primary-container transition-colors duration-state-change">
+              <a
+                href="#lista-espera"
+                class="inline-flex items-center justify-center min-h-11 px-gutter-md py-2 rounded-full bg-light-primary text-light-on-primary hover:bg-light-primary-container transition-colors duration-state-change focus-visible:outline focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-light-primary"
+              >
                 <span class="font-label text-label-lg">Quero publicar</span>
               </a>
             </footer>
@@ -261,7 +272,10 @@ import BaseLayout from '../layouts/BaseLayout.astro';
             </div>
             <footer class="pt-gutter-sm border-t border-light-outline-variant flex items-center justify-between gap-gutter-md">
               <span class="font-title text-title-md text-light-primary tabular-nums">R$ 149,00</span>
-              <a href="#lista-espera" class="px-gutter-md py-2 rounded-full bg-light-primary text-light-on-primary hover:bg-light-primary-container transition-colors duration-state-change">
+              <a
+                href="#lista-espera"
+                class="inline-flex items-center justify-center min-h-11 px-gutter-md py-2 rounded-full bg-light-primary text-light-on-primary hover:bg-light-primary-container transition-colors duration-state-change focus-visible:outline focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-light-primary"
+              >
                 <span class="font-label text-label-lg">Quero publicar</span>
               </a>
             </footer>
@@ -271,7 +285,7 @@ import BaseLayout from '../layouts/BaseLayout.astro';
     </section>
 
     <!-- Founder Benefits Section -->
-    <section id="recursos" class="w-full bg-light-surface-container-low border-t border-light-outline-variant">
+    <section id="recursos" class="defer-section w-full bg-light-surface-container-low border-t border-light-outline-variant">
       <div class="max-w-[1200px] mx-auto px-gutter-md md:px-page-margin py-gutter-xl md:py-section flex flex-col gap-gutter-xl">
         <div class="flex flex-col gap-gutter-sm max-w-2xl">
           <h2 class="font-headline text-headline-lg-mobile md:text-headline-lg text-light-primary text-balance">
@@ -319,7 +333,7 @@ import BaseLayout from '../layouts/BaseLayout.astro';
     </section>
 
     <!-- Launch Conditions Section -->
-    <section id="planos" class="w-full bg-light-surface border-t border-light-outline-variant">
+    <section id="planos" class="defer-section w-full bg-light-surface border-t border-light-outline-variant">
       <div class="max-w-[1200px] mx-auto px-gutter-md md:px-page-margin py-gutter-xl md:py-section flex flex-col gap-gutter-xl">
         <div class="flex flex-col gap-gutter-sm max-w-2xl">
           <h2 class="font-headline text-headline-lg-mobile md:text-headline-lg text-light-primary text-balance">
@@ -355,7 +369,10 @@ import BaseLayout from '../layouts/BaseLayout.astro';
                 </li>
               </ul>
             </div>
-            <a href="#lista-espera" class="w-full inline-flex items-center justify-center px-gutter-lg py-3 rounded-full bg-light-surface-container-lowest text-light-primary border border-light-outline-variant hover:bg-light-surface-container transition-colors duration-state-change">
+            <a
+              href="#lista-espera"
+              class="w-full min-h-11 inline-flex items-center justify-center px-gutter-lg py-3 rounded-full bg-light-surface-container-lowest text-light-primary border border-light-outline-variant hover:bg-light-surface-container transition-colors duration-state-change focus-visible:outline focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-light-primary"
+            >
               <span class="font-label text-label-lg">Entrar gratuitamente</span>
             </a>
           </article>
@@ -384,7 +401,10 @@ import BaseLayout from '../layouts/BaseLayout.astro';
                 </li>
               </ul>
             </div>
-            <a href="#lista-espera" class="w-full inline-flex items-center justify-center px-gutter-lg py-3 rounded-full bg-light-primary text-light-on-primary hover:bg-light-primary-container transition-colors duration-state-change">
+            <a
+              href="#lista-espera"
+              class="w-full min-h-11 inline-flex items-center justify-center px-gutter-lg py-3 rounded-full bg-light-primary text-light-on-primary hover:bg-light-primary-container transition-colors duration-state-change focus-visible:outline focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-light-primary"
+            >
               <span class="font-label text-label-lg">Garantir vaga de fundadora</span>
             </a>
           </article>
@@ -413,7 +433,10 @@ import BaseLayout from '../layouts/BaseLayout.astro';
                 </li>
               </ul>
             </div>
-            <a href="#lista-espera" class="w-full inline-flex items-center justify-center px-gutter-lg py-3 rounded-full bg-light-surface-container-lowest text-light-primary border border-light-outline-variant hover:bg-light-surface-container transition-colors duration-state-change">
+            <a
+              href="#lista-espera"
+              class="w-full min-h-11 inline-flex items-center justify-center px-gutter-lg py-3 rounded-full bg-light-surface-container-lowest text-light-primary border border-light-outline-variant hover:bg-light-surface-container transition-colors duration-state-change focus-visible:outline focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-light-primary"
+            >
               <span class="font-label text-label-lg">Reservar meu lugar</span>
             </a>
           </article>
@@ -421,47 +444,38 @@ import BaseLayout from '../layouts/BaseLayout.astro';
       </div>
     </section>
 
-    <!-- Early-Access Pro Testimonials Section -->
-    <section id="depoimentos" class="w-full bg-light-surface-container-low border-t border-light-outline-variant">
+    <!-- Pre-launch FAQ Section -->
+    <section id="duvidas" class="defer-section w-full bg-light-surface-container-low border-t border-light-outline-variant">
       <div class="max-w-[1200px] mx-auto px-gutter-md md:px-page-margin py-gutter-xl md:py-section flex flex-col gap-gutter-xl">
         <div class="flex flex-col gap-gutter-sm max-w-2xl">
           <h2 class="font-headline text-headline-lg-mobile md:text-headline-lg text-light-primary text-balance">
-            Quem já garantiu lugar na turma fundadora
+            Dúvidas sobre a lista de espera
           </h2>
           <p class="font-body text-body-md text-light-on-surface-variant text-pretty">
-            Especialistas que participaram das primeiras conversas e estão prontas para estrear como Diva Pro.
+            Tudo o que você precisa saber antes de garantir sua vaga como Diva Pro Fundadora.
           </p>
         </div>
 
         <div class="grid grid-cols-1 md:grid-cols-3 gap-gutter-lg items-stretch">
-          <article class="h-full rounded-lg bg-light-surface-container-lowest border border-light-outline-variant p-gutter-lg flex flex-col justify-between gap-gutter-md">
-            <p class="font-body text-body-md text-light-on-surface text-pretty">
-              “Finalmente um app pensado para quem atende mulheres, onde posso separar o que faço no estúdio do que aceito atender em domicílio.”
+          <article class="h-full rounded-lg bg-light-surface-container-lowest border border-light-outline-variant p-gutter-lg flex flex-col gap-gutter-sm">
+            <h3 class="font-title text-title-md text-light-on-surface">Preciso pagar algo para entrar na lista?</h3>
+            <p class="font-body text-body-md text-light-on-surface-variant text-pretty">
+              Não. A inscrição na lista de espera é gratuita e não pede cartão de crédito.
             </p>
-            <footer class="pt-gutter-sm border-t border-light-outline-variant flex flex-col gap-gutter-xs">
-              <span class="font-title text-title-md text-light-on-surface">Camila R.</span>
-              <span class="font-label text-label-sm text-light-secondary">Lash Designer · São Paulo</span>
-            </footer>
           </article>
 
-          <article class="h-full rounded-lg bg-light-surface-container-lowest border border-light-outline-variant p-gutter-lg flex flex-col justify-between gap-gutter-md">
-            <p class="font-body text-body-md text-light-on-surface text-pretty">
-              “Quero parar de perder horários de terça e quarta. Poder publicar ofertas diretas para clientes da minha região faz toda diferença.”
+          <article class="h-full rounded-lg bg-light-surface-container-lowest border border-light-outline-variant p-gutter-lg flex flex-col gap-gutter-sm">
+            <h3 class="font-title text-title-md text-light-on-surface">Posso atender só em domicílio ou só no meu espaço?</h3>
+            <p class="font-body text-body-md text-light-on-surface-variant text-pretty">
+              Sim. Você configura a modalidade de atendimento separadamente para cada serviço que publicar.
             </p>
-            <footer class="pt-gutter-sm border-t border-light-outline-variant flex flex-col gap-gutter-xs">
-              <span class="font-title text-title-md text-light-on-surface">Juliana M.</span>
-              <span class="font-label text-label-sm text-light-secondary">Nail Artist · Belo Horizonte</span>
-            </footer>
           </article>
 
-          <article class="h-full rounded-lg bg-light-surface-container-lowest border border-light-outline-variant p-gutter-lg flex flex-col justify-between gap-gutter-md">
-            <p class="font-body text-body-md text-light-on-surface text-pretty">
-              “Entrei na lista para ter meu perfil pronto na estreia. A proposta de acolhimento e clareza nos valores combina muito com o meu trabalho.”
+          <article class="h-full rounded-lg bg-light-surface-container-lowest border border-light-outline-variant p-gutter-lg flex flex-col gap-gutter-sm">
+            <h3 class="font-title text-title-md text-light-on-surface">Quando recebo o convite de acesso?</h3>
+            <p class="font-body text-body-md text-light-on-surface-variant text-pretty">
+              Enviaremos o convite assim que abrirmos o cadastro antecipado da turma fundadora na sua região.
             </p>
-            <footer class="pt-gutter-sm border-t border-light-outline-variant flex flex-col gap-gutter-xs">
-              <span class="font-title text-title-md text-light-on-surface">Dra. Beatriz L.</span>
-              <span class="font-label text-label-sm text-light-secondary">Fisioterapeuta &amp; Drenagem · Curitiba</span>
-            </footer>
           </article>
         </div>
       </div>
@@ -480,52 +494,21 @@ import BaseLayout from '../layouts/BaseLayout.astro';
   </footer>
 
   <script>
-    const form = document.getElementById('waitlist-form') as HTMLFormElement | null;
-    const success = document.getElementById('waitlist-success');
-    const errorEl = document.getElementById('waitlist-error');
-    const submitBtn = document.getElementById('waitlist-submit') as HTMLButtonElement | null;
+    import { initWaitlistForm } from '../lib/waitlistForm';
 
-    if (form && success) {
-      form.addEventListener('submit', async (event) => {
-        event.preventDefault();
-        errorEl?.setAttribute('hidden', '');
-
-        const name = (document.getElementById('pro-name') as HTMLInputElement | null)?.value.trim() ?? '';
-        const contact = (document.getElementById('pro-contact') as HTMLInputElement | null)?.value.trim() ?? '';
+    initWaitlistForm({
+      formId: 'waitlist-form',
+      nameInputId: 'pro-name',
+      contactInputId: 'pro-contact',
+      submitButtonId: 'waitlist-submit',
+      errorId: 'waitlist-error',
+      successId: 'waitlist-success',
+      defaultButtonText: 'Garantir vaga na lista de espera',
+      buildPayload: (name, contact) => {
         const specialty = (document.getElementById('pro-specialty') as HTMLSelectElement | null)?.value ?? '';
         const mode = (document.getElementById('pro-mode') as HTMLSelectElement | null)?.value ?? '';
-
-        if (submitBtn) {
-          submitBtn.disabled = true;
-          const label = submitBtn.querySelector('span');
-          if (label) label.textContent = 'Enviando...';
-        }
-
-        try {
-          const response = await fetch('/api/waitlist', {
-            method: 'POST',
-            headers: { 'Content-Type': 'application/json' },
-            body: JSON.stringify({ type: 'pro', name, contact, specialty, mode }),
-          });
-
-          if (!response.ok) {
-            throw new Error('Request failed');
-          }
-
-          form.setAttribute('hidden', '');
-          success.removeAttribute('hidden');
-        } catch {
-          if (errorEl) {
-            errorEl.textContent = 'Não foi possível enviar sua inscrição agora. Tente novamente em instantes.';
-            errorEl.removeAttribute('hidden');
-          }
-          if (submitBtn) {
-            submitBtn.disabled = false;
-            const label = submitBtn.querySelector('span');
-            if (label) label.textContent = 'Garantir vaga na lista de espera';
-          }
-        }
-      });
-    }
+        return { type: 'pro', name, contact, specialty, mode };
+      },
+    });
   </script>
 </BaseLayout>

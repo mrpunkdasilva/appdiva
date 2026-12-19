@@ -124,6 +124,15 @@
   --transition-duration-surface-exit: 160ms;
 }
 
+html {
+  scroll-padding-top: 84px;
+}
+
+.defer-section {
+  content-visibility: auto;
+  contain-intrinsic-size: auto 520px;
+}
+
 .material-symbols-outlined {
   display: inline-block;
   width: 1em;

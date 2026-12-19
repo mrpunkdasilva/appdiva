@@ -1,40 +1,17 @@
 ---
+import { Image } from 'astro:assets';
+
+import divaLogo from '../assets/images/diva_logo_opt62.jpg';
+import landingDivaPro from '../assets/images/landing_diva_pro.jpg';
+import landingSelfcareHome from '../assets/images/landing_selfcare_home.jpg';
+import SiteHeader from '../components/SiteHeader.astro';
 import BaseLayout from '../layouts/BaseLayout.astro';
 ---
 
 <BaseLayout title="Diva | Todo o universo feminino em um só lugar">
-  <!-- Top Navigation -->
-  <header class="w-full border-b border-light-outline-variant bg-light-surface">
-    <div class="max-w-[1200px] mx-auto px-gutter-md md:px-page-margin py-gutter-md flex items-center justify-between gap-gutter-md">
-      <a href="#hero" class="flex items-center gap-gutter-sm">
-        <span class="font-headline text-headline-md text-light-primary tracking-tight">diva</span>
-      </a>
+  <SiteHeader currentPage="home" />
 
-      <nav class="hidden md:flex items-center gap-gutter-xl" aria-label="Navegação principal">
-        <a href="#ecossistema" class="font-label text-label-lg text-light-on-surface-variant hover:text-light-primary transition-colors duration-state-change">
-          Ecossistema
-        </a>
-        <a href="#como-funciona" class="font-label text-label-lg text-light-on-surface-variant hover:text-light-primary transition-colors duration-state-change">
-          Como funciona
-        </a>
-        <a href="#ofertas" class="font-label text-label-lg text-light-on-surface-variant hover:text-light-primary transition-colors duration-state-change">
-          Ofertas
-        </a>
-        <a href="/pro" class="font-label text-label-lg text-light-on-surface-variant hover:text-light-primary transition-colors duration-state-change">
-          Diva Pro
-        </a>
-      </nav>
-
-      <a
-        href="/download"
-        class="inline-flex items-center justify-center gap-gutter-sm px-gutter-lg py-3 rounded-full bg-light-primary text-light-on-primary hover:bg-light-primary-container transition-colors duration-state-change focus-visible:outline focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-light-primary"
-      >
-        <span class="font-label text-label-lg">Baixar o app</span>
-      </a>
-    </div>
-  </header>
-
-  <main class="flex-1">
+  <main id="main-content" tabindex="-1" class="flex-1 focus:outline-none">
     <!-- Hero Section with Chosen Logo -->
     <section id="hero" class="w-full bg-light-surface">
       <div class="max-w-[1200px] mx-auto px-gutter-md md:px-page-margin py-gutter-xl md:py-section grid grid-cols-1 lg:grid-cols-12 gap-gutter-xl items-center">
@@ -56,47 +33,51 @@ import BaseLayout from '../layouts/BaseLayout.astro';
           <div class="flex flex-wrap items-center gap-gutter-md">
             <a
               href="#ofertas"
-              class="inline-flex items-center justify-center gap-gutter-sm px-gutter-lg py-3 rounded-full bg-light-primary text-light-on-primary hover:bg-light-primary-container transition-colors duration-state-change focus-visible:outline focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-light-primary"
+              class="inline-flex items-center justify-center gap-gutter-sm px-gutter-lg py-3 min-h-11 rounded-full bg-light-primary text-light-on-primary hover:bg-light-primary-container transition-colors duration-state-change focus-visible:outline focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-light-primary"
             >
-              <span class="font-label text-label-lg">Explorar ofertas</span>
+              <span class="font-label text-label-lg">Ver o que vai ter</span>
             </a>
 
             <a
               href="/pro"
-              class="inline-flex items-center justify-center gap-gutter-sm px-gutter-lg py-3 rounded-full bg-light-surface-container-lowest text-light-primary border border-light-outline-variant hover:bg-light-surface-container-low transition-colors duration-state-change focus-visible:outline focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-light-primary"
+              class="inline-flex items-center justify-center gap-gutter-sm px-gutter-lg py-3 min-h-11 rounded-full bg-light-surface-container-lowest text-light-primary border border-light-outline-variant hover:bg-light-surface-container-low transition-colors duration-state-change focus-visible:outline focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-light-primary"
             >
               <span class="font-label text-label-lg">Quero ser Diva Pro</span>
             </a>
           </div>
 
-          <!-- Ecosystem Category Chips -->
-          <div id="ecossistema" class="pt-gutter-sm flex flex-wrap items-center gap-gutter-sm">
-            <a href="#ofertas" class="inline-flex items-center gap-gutter-xs px-gutter-md py-2 rounded-full bg-light-secondary-container text-light-on-secondary-container hover:bg-light-surface-variant transition-colors duration-state-change">
+          <!-- Ecosystem Categories -->
+          <ul id="ecossistema" class="pt-gutter-sm flex flex-wrap items-center gap-gutter-sm" aria-label="Categorias do ecossistema">
+            <li class="inline-flex items-center gap-gutter-xs px-gutter-md py-2 rounded-full bg-light-secondary-container text-light-on-secondary-container">
               <span class="font-label text-label-sm">Cílios &amp; Sobrancelhas</span>
-            </a>
-            <a href="#ofertas" class="inline-flex items-center gap-gutter-xs px-gutter-md py-2 rounded-full bg-light-secondary-container text-light-on-secondary-container hover:bg-light-surface-variant transition-colors duration-state-change">
+            </li>
+            <li class="inline-flex items-center gap-gutter-xs px-gutter-md py-2 rounded-full bg-light-secondary-container text-light-on-secondary-container">
               <span class="font-label text-label-sm">Manicure &amp; Pedicure</span>
-            </a>
-            <a href="#ofertas" class="inline-flex items-center gap-gutter-xs px-gutter-md py-2 rounded-full bg-light-secondary-container text-light-on-secondary-container hover:bg-light-surface-variant transition-colors duration-state-change">
+            </li>
+            <li class="inline-flex items-center gap-gutter-xs px-gutter-md py-2 rounded-full bg-light-secondary-container text-light-on-secondary-container">
               <span class="font-label text-label-sm">Bem-estar &amp; Terapias</span>
-            </a>
-            <a href="#ofertas" class="inline-flex items-center gap-gutter-xs px-gutter-md py-2 rounded-full bg-light-secondary-container text-light-on-secondary-container hover:bg-light-surface-variant transition-colors duration-state-change">
+            </li>
+            <li class="inline-flex items-center gap-gutter-xs px-gutter-md py-2 rounded-full bg-light-secondary-container text-light-on-secondary-container">
               <span class="font-label text-label-sm">Saúde &amp; Fitness</span>
-            </a>
-          </div>
+            </li>
+          </ul>
         </div>
 
         <!-- Right Visual Column: Chosen Logo as Hero Centerpiece -->
         <div class="lg:col-span-5 flex justify-center">
           <div class="w-full max-w-[440px] rounded-xl bg-light-surface-container-low border border-light-outline-variant p-gutter-lg flex flex-col items-center gap-gutter-md">
-            <img
-              src="/images/diva_logo_opt62.jpg"
+            <Image
+              src={divaLogo}
               alt="Logo oficial do Diva com silhueta feminina em traço contínuo"
+              widths={[360, 440, 880]}
+              sizes="(max-width: 1024px) 90vw, 400px"
+              fetchpriority="high"
+              loading="eager"
               class="w-full aspect-square object-contain rounded-lg"
             />
             <div class="w-full pt-gutter-sm border-t border-light-outline-variant flex items-center justify-between gap-gutter-sm">
               <span class="font-label text-label-sm text-light-on-surface-variant">De Diva para Diva</span>
-              <span class="font-mono text-mono-md text-light-primary tabular-nums">+120 especialistas</span>
+              <span class="font-mono text-mono-md text-light-primary tabular-nums">Em breve</span>
             </div>
           </div>
         </div>
@@ -104,7 +85,7 @@ import BaseLayout from '../layouts/BaseLayout.astro';
     </section>
 
     <!-- Two Sides Section -->
-    <section id="como-funciona" class="w-full bg-light-surface-container-low border-y border-light-outline-variant">
+    <section id="como-funciona" class="defer-section w-full bg-light-surface-container-low border-y border-light-outline-variant">
       <div class="max-w-[1200px] mx-auto px-gutter-md md:px-page-margin py-gutter-xl md:py-section flex flex-col gap-gutter-xl">
         <div class="flex flex-col gap-gutter-sm max-w-2xl">
           <h2 class="font-headline text-headline-lg-mobile md:text-headline-lg text-light-primary text-balance">
@@ -117,9 +98,12 @@ import BaseLayout from '../layouts/BaseLayout.astro';
 
         <div class="grid grid-cols-1 md:grid-cols-2 gap-gutter-lg items-stretch">
           <article class="h-full rounded-lg bg-light-surface-container-lowest border border-light-outline-variant p-gutter-lg flex flex-col gap-gutter-md">
-            <img
-              src="/images/landing_selfcare_home.jpg"
+            <Image
+              src={landingSelfcareHome}
               alt="Mulher recebendo atendimento de autocuidado em casa com luz natural"
+              widths={[400, 640]}
+              sizes="(max-width: 768px) 92vw, 540px"
+              loading="lazy"
               class="w-full h-56 object-cover rounded-md"
             />
             <header class="flex flex-col gap-gutter-xs">
@@ -134,9 +118,12 @@ import BaseLayout from '../layouts/BaseLayout.astro';
           </article>
 
           <article class="h-full rounded-lg bg-light-surface-container-lowest border border-light-outline-variant p-gutter-lg flex flex-col gap-gutter-md">
-            <img
-              src="/images/landing_diva_pro.jpg"
+            <Image
+              src={landingDivaPro}
               alt="Especialista Diva Pro sorrindo em seu estúdio iluminado"
+              widths={[400, 640]}
+              sizes="(max-width: 768px) 92vw, 540px"
+              loading="lazy"
               class="w-full h-56 object-cover rounded-md"
             />
             <header class="flex flex-col gap-gutter-xs">
@@ -154,7 +141,7 @@ import BaseLayout from '../layouts/BaseLayout.astro';
     </section>
 
     <!-- What's Coming Section -->
-    <section id="ofertas" class="w-full bg-light-surface">
+    <section id="ofertas" class="defer-section w-full bg-light-surface">
       <div class="max-w-[1200px] mx-auto px-gutter-md md:px-page-margin py-gutter-xl md:py-section flex flex-col gap-gutter-xl">
         <div class="flex flex-wrap items-end justify-between gap-gutter-md">
           <div class="flex flex-col gap-gutter-xs">
@@ -182,7 +169,10 @@ import BaseLayout from '../layouts/BaseLayout.astro';
             </div>
             <footer class="pt-gutter-sm border-t border-light-outline-variant flex items-center justify-between gap-gutter-md">
               <span class="font-label text-label-sm text-light-secondary">Na estreia do app</span>
-              <a href="/download" class="px-gutter-md py-2 rounded-full bg-light-primary text-light-on-primary hover:bg-light-primary-container transition-colors duration-state-change">
+              <a
+                href="/download"
+                class="inline-flex items-center justify-center min-h-11 px-gutter-md py-2 rounded-full bg-light-primary text-light-on-primary hover:bg-light-primary-container transition-colors duration-state-change focus-visible:outline focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-light-primary"
+              >
                 <span class="font-label text-label-lg">Avise-me</span>
               </a>
             </footer>
@@ -201,7 +191,10 @@ import BaseLayout from '../layouts/BaseLayout.astro';
             </div>
             <footer class="pt-gutter-sm border-t border-light-outline-variant flex items-center justify-between gap-gutter-md">
               <span class="font-label text-label-sm text-light-secondary">Na estreia do app</span>
-              <a href="/download" class="px-gutter-md py-2 rounded-full bg-light-primary text-light-on-primary hover:bg-light-primary-container transition-colors duration-state-change">
+              <a
+                href="/download"
+                class="inline-flex items-center justify-center min-h-11 px-gutter-md py-2 rounded-full bg-light-primary text-light-on-primary hover:bg-light-primary-container transition-colors duration-state-change focus-visible:outline focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-light-primary"
+              >
                 <span class="font-label text-label-lg">Avise-me</span>
               </a>
             </footer>
@@ -220,7 +213,10 @@ import BaseLayout from '../layouts/BaseLayout.astro';
             </div>
             <footer class="pt-gutter-sm border-t border-light-outline-variant flex items-center justify-between gap-gutter-md">
               <span class="font-label text-label-sm text-light-secondary">Na estreia do app</span>
-              <a href="/download" class="px-gutter-md py-2 rounded-full bg-light-primary text-light-on-primary hover:bg-light-primary-container transition-colors duration-state-change">
+              <a
+                href="/download"
+                class="inline-flex items-center justify-center min-h-11 px-gutter-md py-2 rounded-full bg-light-primary text-light-on-primary hover:bg-light-primary-container transition-colors duration-state-change focus-visible:outline focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-light-primary"
+              >
                 <span class="font-label text-label-lg">Avise-me</span>
               </a>
             </footer>
@@ -230,7 +226,7 @@ import BaseLayout from '../layouts/BaseLayout.astro';
     </section>
 
     <!-- Features & Benefits Section -->
-    <section id="recursos" class="w-full bg-light-surface-container-low border-t border-light-outline-variant">
+    <section id="recursos" class="defer-section w-full bg-light-surface-container-low border-t border-light-outline-variant">
       <div class="max-w-[1200px] mx-auto px-gutter-md md:px-page-margin py-gutter-xl md:py-section flex flex-col gap-gutter-xl">
         <div class="flex flex-col gap-gutter-sm max-w-2xl">
           <h2 class="font-headline text-headline-lg-mobile md:text-headline-lg text-light-primary text-balance">
@@ -278,7 +274,7 @@ import BaseLayout from '../layouts/BaseLayout.astro';
     </section>
 
     <!-- Pricing Plans Section -->
-    <section id="planos" class="w-full bg-light-surface border-t border-light-outline-variant">
+    <section id="planos" class="defer-section w-full bg-light-surface border-t border-light-outline-variant">
       <div class="max-w-[1200px] mx-auto px-gutter-md md:px-page-margin py-gutter-xl md:py-section flex flex-col gap-gutter-xl">
         <div class="flex flex-col gap-gutter-sm max-w-2xl">
           <h2 class="font-headline text-headline-lg-mobile md:text-headline-lg text-light-primary text-balance">
@@ -314,8 +310,11 @@ import BaseLayout from '../layouts/BaseLayout.astro';
                 </li>
               </ul>
             </div>
-            <a href="/download" class="w-full inline-flex items-center justify-center px-gutter-lg py-3 rounded-full bg-light-surface-container-lowest text-light-primary border border-light-outline-variant hover:bg-light-surface-container transition-colors duration-state-change">
-              <span class="font-label text-label-lg">Criar conta grátis</span>
+            <a
+              href="/download"
+              class="w-full min-h-11 inline-flex items-center justify-center px-gutter-lg py-3 rounded-full bg-light-surface-container-lowest text-light-primary border border-light-outline-variant hover:bg-light-surface-container transition-colors duration-state-change focus-visible:outline focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-light-primary"
+            >
+              <span class="font-label text-label-lg">Entrar na lista de espera</span>
             </a>
           </article>
 
@@ -343,7 +342,10 @@ import BaseLayout from '../layouts/BaseLayout.astro';
                 </li>
               </ul>
             </div>
-            <a href="/pro" class="w-full inline-flex items-center justify-center px-gutter-lg py-3 rounded-full bg-light-surface-container-lowest text-light-primary border border-light-outline-variant hover:bg-light-surface-container transition-colors duration-state-change">
+            <a
+              href="/pro"
+              class="w-full min-h-11 inline-flex items-center justify-center px-gutter-lg py-3 rounded-full bg-light-surface-container-lowest text-light-primary border border-light-outline-variant hover:bg-light-surface-container transition-colors duration-state-change focus-visible:outline focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-light-primary"
+            >
               <span class="font-label text-label-lg">Começar como Diva Pro</span>
             </a>
           </article>
@@ -372,8 +374,11 @@ import BaseLayout from '../layouts/BaseLayout.astro';
                 </li>
               </ul>
             </div>
-            <a href="/pro" class="w-full inline-flex items-center justify-center px-gutter-lg py-3 rounded-full bg-light-primary text-light-on-primary hover:bg-light-primary-container transition-colors duration-state-change">
-              <span class="font-label text-label-lg">Assinar Diva Pro Destaque</span>
+            <a
+              href="/pro"
+              class="w-full min-h-11 inline-flex items-center justify-center px-gutter-lg py-3 rounded-full bg-light-primary text-light-on-primary hover:bg-light-primary-container transition-colors duration-state-change focus-visible:outline focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-light-primary"
+            >
+              <span class="font-label text-label-lg">Entrar na lista de fundadoras</span>
             </a>
           </article>
         </div>

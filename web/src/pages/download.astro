@@ -1,37 +1,15 @@
 ---
+import { Image } from 'astro:assets';
+
+import divaLogo from '../assets/images/diva_logo_opt62.jpg';
+import SiteHeader from '../components/SiteHeader.astro';
 import BaseLayout from '../layouts/BaseLayout.astro';
 ---
 
 <BaseLayout title="Diva | Em Breve nas Lojas (Lista de Espera)">
-  <!-- Top Navigation -->
-  <header class="w-full border-b border-light-outline-variant bg-light-surface">
-    <div class="max-w-[1200px] mx-auto px-gutter-md md:px-page-margin py-gutter-md flex items-center justify-between gap-gutter-md">
-      <a href="/" class="flex items-center gap-gutter-sm">
-        <span class="font-headline text-headline-md text-light-primary tracking-tight">diva</span>
-      </a>
+  <SiteHeader currentPage="download" />
 
-      <nav class="hidden md:flex items-center gap-gutter-xl" aria-label="Navegação principal">
-        <a href="/#ecossistema" class="font-label text-label-lg text-light-on-surface-variant hover:text-light-primary transition-colors duration-state-change">
-          Ecossistema
-        </a>
-        <a href="/#como-funciona" class="font-label text-label-lg text-light-on-surface-variant hover:text-light-primary transition-colors duration-state-change">
-          Como funciona
-        </a>
-        <a href="/#ofertas" class="font-label text-label-lg text-light-on-surface-variant hover:text-light-primary transition-colors duration-state-change">
-          Ofertas
-        </a>
-      </nav>
-
-      <a
-        href="/pro"
-        class="inline-flex items-center justify-center gap-gutter-sm px-gutter-lg py-3 rounded-full bg-light-surface-container-lowest text-light-primary border border-light-outline-variant hover:bg-light-surface-container-low transition-colors duration-state-change focus-visible:outline focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-light-primary"
-      >
-        <span class="font-label text-label-lg">Quero ser Diva Pro</span>
-      </a>
-    </div>
-  </header>
-
-  <main class="flex-1">
+  <main id="main-content" tabindex="-1" class="flex-1 focus:outline-none">
     <section class="w-full bg-light-surface">
       <div class="max-w-[1200px] mx-auto px-gutter-md md:px-page-margin py-gutter-xl md:py-section grid grid-cols-1 lg:grid-cols-12 gap-gutter-xl items-center">
         <!-- Left Copy & Pre-launch Form -->
@@ -51,14 +29,14 @@ import BaseLayout from '../layouts/BaseLayout.astro';
 
           <!-- Waitlist Card -->
           <div class="w-full rounded-lg bg-light-surface-container-low border border-light-outline-variant p-gutter-lg flex flex-col gap-gutter-md">
-            <form id="download-waitlist-form" class="flex flex-col gap-gutter-md">
-              <div class="flex flex-col gap-gutter-xs">
-                <span class="font-label text-label-sm text-light-on-surface">Qual celular você usa?</span>
+            <form id="download-waitlist-form" novalidate class="flex flex-col gap-gutter-md">
+              <fieldset class="flex flex-col gap-gutter-xs">
+                <legend class="font-label text-label-sm text-light-on-surface mb-gutter-xs">Qual celular você usa?</legend>
                 <div class="flex flex-wrap gap-gutter-xs" data-single-select="platform">
                   <button
                     type="button"
                     aria-pressed="true"
-                    class="min-h-11 inline-flex items-center gap-gutter-xs px-gutter-md py-2 rounded-full bg-light-secondary-container text-light-on-secondary-container border border-light-primary font-label text-label-sm transition-colors duration-state-change"
+                    class="min-h-11 inline-flex items-center gap-gutter-xs px-gutter-md py-2 rounded-full bg-light-secondary-container text-light-on-secondary-container border border-light-primary font-label text-label-sm transition-colors duration-state-change focus-visible:outline focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-light-primary"
                   >
                     <span class="material-symbols-outlined text-label-lg" aria-hidden="true">phone_iphone</span>
                     <span>iPhone (iOS)</span>
@@ -66,35 +44,49 @@ import BaseLayout from '../layouts/BaseLayout.astro';
                   <button
                     type="button"
                     aria-pressed="false"
-                    class="min-h-11 inline-flex items-center gap-gutter-xs px-gutter-md py-2 rounded-full bg-light-surface-container-lowest text-light-on-surface border border-light-outline-variant hover:bg-light-surface-container transition-colors duration-state-change font-label text-label-sm"
+                    class="min-h-11 inline-flex items-center gap-gutter-xs px-gutter-md py-2 rounded-full bg-light-surface-container-lowest text-light-on-surface border border-light-outline-variant hover:bg-light-surface-container transition-colors duration-state-change font-label text-label-sm focus-visible:outline focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-light-primary"
                   >
                     <span class="material-symbols-outlined text-label-lg" aria-hidden="true">android</span>
                     <span>Android</span>
                   </button>
                 </div>
-              </div>
+              </fieldset>
 
               <div class="grid grid-cols-1 sm:grid-cols-2 gap-gutter-md">
                 <div class="flex flex-col gap-gutter-xs">
-                  <label for="dl-name" class="font-label text-label-sm text-light-on-surface">Seu nome</label>
+                  <label for="dl-name" class="font-label text-label-sm text-light-on-surface">
+                    Seu nome <span class="text-light-secondary">(obrigatório)</span>
+                  </label>
                   <input
                     id="dl-name"
+                    name="name"
                     type="text"
                     required
+                    aria-required="true"
+                    autocomplete="name"
                     placeholder="Ex.: Mariana Costa"
-                    class="w-full rounded-sm bg-light-surface-container-lowest border border-light-outline-variant px-gutter-md py-2.5 text-body-md text-light-on-surface focus:border-light-primary focus:ring-1 focus:ring-light-primary"
+                    class="w-full min-h-11 rounded-sm bg-light-surface-container-lowest border border-light-outline-variant px-gutter-md py-2.5 text-body-md text-light-on-surface focus:border-light-primary focus:ring-1 focus:ring-light-primary"
                   />
                 </div>
 
                 <div class="flex flex-col gap-gutter-xs">
-                  <label for="dl-contact" class="font-label text-label-sm text-light-on-surface">WhatsApp ou e-mail</label>
+                  <label for="dl-contact" class="font-label text-label-sm text-light-on-surface">
+                    WhatsApp ou e-mail <span class="text-light-secondary">(obrigatório)</span>
+                  </label>
                   <input
                     id="dl-contact"
+                    name="contact"
                     type="text"
                     required
-                    placeholder="(11) 99999-9999"
-                    class="w-full rounded-sm bg-light-surface-container-lowest border border-light-outline-variant px-gutter-md py-2.5 text-body-md text-light-on-surface focus:border-light-primary focus:ring-1 focus:ring-light-primary"
+                    aria-required="true"
+                    aria-describedby="dl-contact-hint download-waitlist-error"
+                    autocomplete="email"
+                    placeholder="(11) 99999-9999 ou seu@email.com"
+                    class="w-full min-h-11 rounded-sm bg-light-surface-container-lowest border border-light-outline-variant px-gutter-md py-2.5 text-body-md text-light-on-surface focus:border-light-primary focus:ring-1 focus:ring-light-primary"
                   />
+                  <span id="dl-contact-hint" class="font-body text-label-sm font-normal text-light-on-surface-variant">
+                    Se informar e-mail, enviaremos a confirmação na hora.
+                  </span>
                 </div>
               </div>
 
@@ -111,7 +103,7 @@ import BaseLayout from '../layouts/BaseLayout.astro';
               <p id="download-waitlist-error" hidden class="font-body text-body-md text-light-error" role="alert"></p>
             </form>
 
-            <div id="download-waitlist-success" hidden class="flex flex-col gap-gutter-xs py-gutter-sm">
+            <div id="download-waitlist-success" hidden role="status" tabindex="-1" class="flex flex-col gap-gutter-xs py-gutter-sm focus:outline-none">
               <div class="flex items-center gap-gutter-sm text-light-primary">
                 <span class="material-symbols-outlined text-title-lg" style="font-variation-settings: 'FILL' 1;" aria-hidden="true">check_circle</span>
                 <span class="font-title text-title-lg">Contato salvo para o lançamento!</span>
@@ -145,9 +137,13 @@ import BaseLayout from '../layouts/BaseLayout.astro';
         <!-- Right Column: Visual Preview Card -->
         <div class="lg:col-span-5 flex justify-center">
           <div class="w-full max-w-[440px] rounded-xl bg-light-surface-container-low border border-light-outline-variant p-gutter-lg flex flex-col gap-gutter-md">
-            <img
-              src="/images/diva_logo_opt62.jpg"
+            <Image
+              src={divaLogo}
               alt="Logo oficial do Diva com silhueta feminina em traço contínuo"
+              widths={[360, 440, 880]}
+              sizes="(max-width: 1024px) 90vw, 400px"
+              fetchpriority="high"
+              loading="eager"
               class="w-full aspect-square object-contain rounded-lg bg-light-surface-container-lowest"
             />
             <div class="pt-gutter-sm border-t border-light-outline-variant flex flex-col gap-gutter-sm">
@@ -177,6 +173,8 @@ import BaseLayout from '../layouts/BaseLayout.astro';
   </main>
 
   <script>
+    import { initWaitlistForm } from '../lib/waitlistForm';
+
     let selectedPlatform = 'iPhone (iOS)';
     const group = document.querySelector('[data-single-select="platform"]');
     if (group) {
@@ -188,62 +186,27 @@ import BaseLayout from '../layouts/BaseLayout.astro';
             const active = b === btn;
             b.setAttribute('aria-pressed', active ? 'true' : 'false');
             b.className = active
-              ? 'min-h-11 inline-flex items-center gap-gutter-xs px-gutter-md py-2 rounded-full bg-light-secondary-container text-light-on-secondary-container border border-light-primary font-label text-label-sm transition-colors duration-state-change'
-              : 'min-h-11 inline-flex items-center gap-gutter-xs px-gutter-md py-2 rounded-full bg-light-surface-container-lowest text-light-on-surface border border-light-outline-variant hover:bg-light-surface-container transition-colors duration-state-change font-label text-label-sm';
+              ? 'min-h-11 inline-flex items-center gap-gutter-xs px-gutter-md py-2 rounded-full bg-light-secondary-container text-light-on-secondary-container border border-light-primary font-label text-label-sm transition-colors duration-state-change focus-visible:outline focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-light-primary'
+              : 'min-h-11 inline-flex items-center gap-gutter-xs px-gutter-md py-2 rounded-full bg-light-surface-container-lowest text-light-on-surface border border-light-outline-variant hover:bg-light-surface-container transition-colors duration-state-change font-label text-label-sm focus-visible:outline focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-light-primary';
           });
         });
       });
     }
 
-    const form = document.getElementById('download-waitlist-form') as HTMLFormElement | null;
-    const success = document.getElementById('download-waitlist-success');
-    const errorEl = document.getElementById('download-waitlist-error');
-    const submitBtn = document.getElementById('download-waitlist-submit') as HTMLButtonElement | null;
-
-    if (form && success) {
-      form.addEventListener('submit', async (e) => {
-        e.preventDefault();
-        errorEl?.setAttribute('hidden', '');
-
-        const name = (document.getElementById('dl-name') as HTMLInputElement | null)?.value.trim() ?? '';
-        const contact = (document.getElementById('dl-contact') as HTMLInputElement | null)?.value.trim() ?? '';
-
-        if (submitBtn) {
-          submitBtn.disabled = true;
-          const label = submitBtn.querySelector('span');
-          if (label) label.textContent = 'Enviando...';
-        }
-
-        try {
-          const response = await fetch('/api/waitlist', {
-            method: 'POST',
-            headers: { 'Content-Type': 'application/json' },
-            body: JSON.stringify({
-              type: 'download',
-              name,
-              contact,
-              platform: selectedPlatform,
-            }),
-          });
-
-          if (!response.ok) {
-            throw new Error('Request failed');
-          }
-
-          form.setAttribute('hidden', '');
-          success.removeAttribute('hidden');
-        } catch {
-          if (errorEl) {
-            errorEl.textContent = 'Não foi possível salvar seu contato agora. Tente novamente em instantes.';
-            errorEl.removeAttribute('hidden');
-          }
-          if (submitBtn) {
-            submitBtn.disabled = false;
-            const label = submitBtn.querySelector('span');
-            if (label) label.textContent = 'Me avisar no lançamento';
-          }
-        }
-      });
-    }
+    initWaitlistForm({
+      formId: 'download-waitlist-form',
+      nameInputId: 'dl-name',
+      contactInputId: 'dl-contact',
+      submitButtonId: 'download-waitlist-submit',
+      errorId: 'download-waitlist-error',
+      successId: 'download-waitlist-success',
+      defaultButtonText: 'Me avisar no lançamento',
+      buildPayload: (name, contact) => ({
+        type: 'download',
+        name,
+        contact,
+        platform: selectedPlatform,
+      }),
+    });
   </script>
 </BaseLayout>
