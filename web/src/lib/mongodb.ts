@@ -15,7 +15,10 @@ export async function getDatabase(): Promise<Db> {
 
   if (!globalForMongo._mongoClientPromise) {
     const client = new MongoClient(uri);
-    globalForMongo._mongoClientPromise = client.connect();
+    globalForMongo._mongoClientPromise = client.connect().catch((err) => {
+      globalForMongo._mongoClientPromise = undefined;
+      throw err;
+    });
   }
 
   const client = await globalForMongo._mongoClientPromise;
