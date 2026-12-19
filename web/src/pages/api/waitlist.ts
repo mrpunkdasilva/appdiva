@@ -1,11 +1,14 @@
 import type { APIRoute } from 'astro';
 import { Resend } from 'resend';
 
+import {
+  buildWaitlistConfirmationEmail,
+  buildWaitlistNotificationEmail,
+  type WaitlistType,
+} from '../../lib/email-templates';
 import { getDatabase } from '../../lib/mongodb';
 
 export const prerender = false;
-
-type WaitlistType = 'pro' | 'download';
 
 interface WaitlistPayload {
   type?: WaitlistType;
@@ -17,15 +20,6 @@ interface WaitlistPayload {
 }
 
 const EMAIL_REGEX = /^[^\s@]+@[^\s@]+\.[^\s@]+$/;
-
-function escapeHtml(value: string): string {
-  return value
-    .replaceAll('&', '&amp;')
-    .replaceAll('<', '&lt;')
-    .replaceAll('>', '&gt;')
-    .replaceAll('"', '&quot;')
-    .replaceAll("'", '&#39;');
-}
 
 function jsonResponse(body: Record<string, unknown>, status = 200): Response {
   return new Response(JSON.stringify(body), {
@@ -86,41 +80,28 @@ export const POST: APIRoute = async ({ request }) => {
 
     // Send confirmation email when the user provided an email address
     if (EMAIL_REGEX.test(contact)) {
-      const safeName = escapeHtml(name);
-      const safePlatform = escapeHtml(entry.platform ?? 'iOS / Android');
-      const subject =
-        type === 'pro'
-          ? 'Sua vaga na lista de espera Diva Pro foi confirmada'
-          : 'Você está na lista de lançamento do app Diva';
-      const html =
-        type === 'pro'
-          ? `<p>Olá, ${safeName}!</p><p>Recebemos sua inscrição na lista de espera da <strong>Turma Fundadora Diva Pro</strong>.</p><p>Avisaremos você em primeira mão assim que abrirmos o acesso na sua cidade.</p><p>Com carinho,<br/>Equipe Diva</p>`
-          : `<p>Olá, ${safeName}!</p><p>Seu contato foi salvo para o lançamento oficial do aplicativo <strong>Diva</strong> (${safePlatform}).</p><p>Assim que o app chegar às lojas, enviaremos o link direto para você.</p><p>Com carinho,<br/>Equipe Diva</p>`;
-
+      const confirmationEmail = buildWaitlistConfirmationEmail(entry);
       tasks.push(
         resend.emails.send({
           from: fromEmail,
           to: contact,
-          subject,
-          html,
+          subject: confirmationEmail.subject,
+          html: confirmationEmail.html,
+          text: confirmationEmail.text,
         }),
       );
     }
 
     // Notify the team if a notification inbox is configured
     if (notifyEmail) {
-      const safeName = escapeHtml(name);
-      const safeContact = escapeHtml(contact);
+      const notificationEmail = buildWaitlistNotificationEmail(entry);
       tasks.push(
         resend.emails.send({
           from: fromEmail,
           to: notifyEmail,
-          subject: `[Diva Waitlist - ${type === 'pro' ? 'Diva Pro' : 'Download'}] ${name}`,
-          html: `<p>Nova inscrição na lista de espera:</p><ul><li><strong>Tipo:</strong> ${type}</li><li><strong>Nome:</strong> ${safeName}</li><li><strong>Contato:</strong> ${safeContact}</li>${
-            entry.specialty ? `<li><strong>Especialidade:</strong> ${escapeHtml(entry.specialty)}</li>` : ''
-          }${entry.mode ? `<li><strong>Atendimento:</strong> ${escapeHtml(entry.mode)}</li>` : ''}${
-            entry.platform ? `<li><strong>Plataforma:</strong> ${escapeHtml(entry.platform)}</li>` : ''
-          }</ul>`,
+          subject: notificationEmail.subject,
+          html: notificationEmail.html,
+          text: notificationEmail.text,
         }),
       );
     }
